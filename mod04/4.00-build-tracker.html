@@ -125,7 +125,7 @@ PLAN.forEach(([day,title,act,items])=>{
     const cb = lab.querySelector("input");
     cb.checked = !!state[id];
     cb.addEventListener("change",()=>{
-      const wasDone = dayDone(det);
+      const wasDone = [...det.querySelectorAll("input")].every(c=>c===cb ? !cb.checked : c.checked);
       state[id] = cb.checked; save(); render();
       if (!wasDone && dayDone(det)) toast(CHEERS[Math.floor(Math.random()*CHEERS.length)]);
     });
