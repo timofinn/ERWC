@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.00 App Review vs. Evaluating the Medium</title>
+<style>
+  :root{--ink:#22272e;--soft:#6b7280;--teal:#0b6e75;--old:#f4f1ea;--line:#e5e1d6}
+  *{box-sizing:border-box}
+  body{margin:0;padding:4px 2px;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+  .hint{font-size:13px;color:var(--soft);margin:0 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .flip{perspective:1000px;height:150px;cursor:pointer}
+  .flip:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:12px}
+  .in{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.on .in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column}
+  .front{background:var(--old);border:1px solid var(--line)}
+  .back{background:var(--teal);color:#fff;transform:rotateY(180deg)}
+  .lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-bottom:4px}
+  .k{font-size:17px;font-weight:700;margin-bottom:8px}
+  .v{font-size:14px;line-height:1.4}
+  .tap{margin-top:auto;font-size:12px;opacity:.6}
+  @media (max-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media (prefers-reduced-motion:reduce){.in{transition:none}}
+</style>
+</head>
+<body>
+<p class="hint">Front: the original App Review. Flip it: the revision.</p>
+<div class="grid" id="grid"></div>
+<script>
+const ROWS=[
+  ["Focus","Rates one app's fix for a problem","How media forms shape thinking and understanding"],
+  ["Text Type","The app, as a product","The media form, as a rhetorical text"],
+  ["Skills","Argument, synthesis, evaluation","Plus rhetorical analysis and media metacognition"],
+  ["Student Role","Consumer and critic","Researcher and analyst"],
+  ["Relevance","Abstract tech product","Their own media habits"],
+  ["Transfer","Product review writing","Lifelong media awareness and self-regulation"]
+];
+const g=document.getElementById("grid");
+ROWS.forEach(([k,a,b])=>{
+  const f=document.createElement("div");
+  f.className="flip"; f.tabIndex=0; f.setAttribute("role","button"); f.setAttribute("aria-label",`${k}: flip to compare`);
+  f.innerHTML=`<div class="in"><div class="face front"><div class="lab">App Review</div><div class="k">${k}</div><div class="v">${a}</div><div class="tap">Tap to flip</div></div>
+  <div class="face back"><div class="lab">Evaluating the Medium</div><div class="k">${k}</div><div class="v">${b}</div></div></div>`;
+  const t=()=>f.classList.toggle("on");
+  f.onclick=t; f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}};
+  g.appendChild(f);
+});
+</script>
+</body>
+</html>

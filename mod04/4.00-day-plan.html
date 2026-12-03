@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.00 Day Plan</title>
+<style>
+  :root{--ink:#22272e;--soft:#6b7280;--line:#e5e7eb;--teal:#0b6e75;--done:#2b8a3e;
+    --page:#e7f5ff;--page-ink:#1864ab;--asg:#fff4e6;--asg-ink:#a64a00;--dis:#f3f0ff;--dis-ink:#5f3dc4}
+  *{box-sizing:border-box}
+  body{margin:0;padding:4px 2px;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .bar{flex:1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--done);transition:width .4s ease}
+  .count{font-size:13px;color:var(--soft);white-space:nowrap}
+  .hint{font-size:13px;color:var(--soft);margin:0 0 8px}
+  .row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .row:nth-child(even){background:#fafafa}
+  .d{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--teal);color:#fff;transition:background .25s}
+  .row.complete .d{background:var(--done)}
+  .row.complete .d span{display:none}
+  .row.complete .d::after{content:"✓"}
+  .ttl{font-weight:600;font-size:15px;line-height:1.3}
+  .act{font-weight:400;color:var(--soft);font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+  button.chip{font:inherit;font-size:12px;font-weight:700;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;transition:opacity .2s}
+  button.chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .Page{background:var(--page);color:var(--page-ink)}
+  .Assignment{background:var(--asg);color:var(--asg-ink)}
+  .Discussion{background:var(--dis);color:var(--dis-ink)}
+  button.chip small{font-weight:400}
+  button.chip[aria-pressed="true"]{background:#ebfbee;color:var(--done);text-decoration:line-through}
+  @media (max-width:640px){.row{grid-template-columns:36px 1fr}.chips{grid-column:2;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar"><div class="fill" id="fill"></div></div><span class="count" id="count"></span></div>
+<p class="hint">Tap a tag once it's built in Canvas. It remembers, on this browser.</p>
+<div id="rows"></div>
+<script>
+const PLAN = [
+  ["Module Overview & Setup","",[["Page","overview"],["Assignment","journal setup"]]],
+  ["Apply Magic Sauce & Quickwrite","Act. 1",[["Page"],["Discussion","A/B/C prompts"]]],
+  ["Video: The Big Sort & Polarization Organizer","Act. 2",[["Page"],["Assignment","notes + organizer"]]],
+  ["Survey & Predictions","Act. 3",[["Page"],["Discussion","prediction grid"]]],
+  ["Vocabulary Sort + Goal-Setting","Act. 4–5",[["Page"],["Assignment","vocab sort"],["Assignment","learning goals"]]],
+  ["Reading w/ the Grain: Kristof","Act. 6",[["Page"],["Assignment","annotated upload"]]],
+  ["Reading w/ the Grain: Hauser + Prompts","Act. 6–7",[["Page"],["Discussion","choose 4 prompts"]]],
+  ["Unpacking Sentences + Argument Map: Kristof","Act. 8–9",[["Page"],["Assignment","arg map"]]],
+  ["Argument Map: Hauser + Rhetorical Situation","Act. 9–11",[["Page"],["Discussion","synthesized responses"]]],
+  ["Reading Against the Grain: Both Texts","Act. 12",[["Page"],["Assignment","checklist upload"]]],
+  ["TED Talks: Updating the Conversation","Act. 13",[["Page"],["Assignment","summary map"],["Discussion","connections"]]],
+  ["Concept Map + Reflection","Act. 14–15",[["Page"],["Assignment","concept map"],["Assignment","journal"]]],
+  ["Writing Task Breakdown + App Choice","Act. 16–17",[["Page"],["Discussion","app pitch"]]],
+  ["App Review Practice: Kialo","Act. 18–20",[["Page"],["Assignment","Kialo organizer"]]],
+  ["Drafting the Review","Act. 21–23",[["Assignment","draft"]]],
+  ["Feedback, Edit, Final + Metacog","Act. 24–27",[["Assignment","peer feedback"],["Assignment","final review"],["Assignment","final reflection"]]]
+];
+const KEY="erwc12-4.00-dayplan";
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const rows=document.getElementById("rows");
+const total=PLAN.reduce((n,d)=>n+d[2].length,0);
+PLAN.forEach(([title,act,items],day)=>{
+  const r=document.createElement("div"); r.className="row";
+  r.innerHTML=`<div class="d"><span>${day}</span></div><div class="ttl">${title}${act?` <span class="act">${act}</span>`:""}</div><div class="chips"></div>`;
+  const chips=r.querySelector(".chips");
+  items.forEach(([type,what],i)=>{
+    const id=`${day}-${i}`, b=document.createElement("button");
+    b.className=`chip ${type}`; b.innerHTML=what?`${type} <small>${what}</small>`:type;
+    b.setAttribute("aria-pressed",!!st[id]);
+    b.onclick=()=>{st[id]=!st[id];b.setAttribute("aria-pressed",st[id]);save();render()};
+    chips.appendChild(b);
+  });
+  rows.appendChild(r);
+});
+function render(){
+  let n=0;
+  rows.querySelectorAll(".row").forEach(r=>{
+    const bs=[...r.querySelectorAll("button")];
+    bs.forEach(b=>{if(b.getAttribute("aria-pressed")==="true")n++});
+    r.classList.toggle("complete",bs.every(b=>b.getAttribute("aria-pressed")==="true"));
+  });
+  document.getElementById("fill").style.width=(n/total*100)+"%";
+  document.getElementById("count").textContent=n===total?"All built":`${n} of ${total} built`;
+}
+render();
+</script>
+</body>
+</html>
