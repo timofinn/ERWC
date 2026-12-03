@@ -5,190 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4.00 Build Tracker</title>
 <style>
-  :root{
-    --ink:#1f2328; --soft:#57606a; --line:#d8dee4; --bg:#fff; --card:#f6f8fa;
-    --accent:#3b5bdb; --done:#2f9e44; --done-bg:#ebfbee; --next:#e8590c;
-    --page:#e7f5ff; --page-ink:#1864ab; --asg:#fff4e6; --asg-ink:#a64a00; --dis:#f3f0ff; --dis-ink:#5f3dc4;
-  }
+  :root{--ink:#22272e;--soft:#8a8f98;--tile:#f7f5f0;--line:#e6e2d8;--done:#2b6e4f}
   *{box-sizing:border-box}
-  body{margin:0;padding:12px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
-  header{position:sticky;top:0;background:var(--bg);padding:4px 0 10px;z-index:2;border-bottom:1px solid var(--line);margin-bottom:10px}
-  h1{font-size:18px;margin:0 0 2px}
-  .sub{color:var(--soft);font-size:13px;margin:0 0 10px}
-  .bar{height:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--done));transition:width .4s ease}
-  .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-  .count{font-size:14px;font-weight:600}
-  .tools{display:flex;gap:6px}
-  button.chip{font:inherit;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--soft);cursor:pointer}
-  button.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-  button.chip:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  ul.days{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  details{border:1px solid var(--line);border-radius:10px;background:var(--bg);transition:background .2s,border-color .2s}
-  details[open]{background:var(--card)}
-  details.complete{border-color:#b2f2bb;background:var(--done-bg)}
-  details.hidden{display:none}
-  summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px}
-  summary::-webkit-details-marker{display:none}
-  .num{flex:0 0 34px;height:34px;border-radius:8px;display:grid;place-items:center;font-weight:700;background:var(--card);border:1px solid var(--line);font-size:14px}
-  details.complete .num{background:var(--done);color:#fff;border-color:var(--done)}
-  .ttl{flex:1;min-width:0;font-weight:600;font-size:14px;line-height:1.3}
-  .act{display:block;font-weight:400;color:var(--soft);font-size:12px}
-  .dots{display:flex;gap:4px}
-  .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--soft)}
-  .dot.on{background:var(--done);border-color:var(--done)}
-  .tag{font-size:11px;font-weight:700;color:var(--next);border:1px solid var(--next);border-radius:999px;padding:1px 7px;white-space:nowrap}
-  .chev{color:var(--soft);transition:transform .2s;font-size:12px}
-  details[open] .chev{transform:rotate(90deg)}
-  .items{padding:2px 12px 12px 56px;display:grid;gap:6px}
-  label.item{display:flex;align-items:center;gap:10px;padding:7px 10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;cursor:pointer}
-  label.item input{width:18px;height:18px;accent-color:var(--done);margin:0}
-  label.item.done .what{text-decoration:line-through;color:var(--soft)}
-  .type{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;flex:0 0 auto}
-  .t-Page{background:var(--page);color:var(--page-ink)}
-  .t-Assignment{background:var(--asg);color:var(--asg-ink)}
-  .t-Discussion{background:var(--dis);color:var(--dis-ink)}
-  .what{font-size:14px}
-  .empty{color:var(--soft);font-size:14px;text-align:center;padding:20px;display:none}
-  .toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;transition:all .3s;pointer-events:none}
-  .toast.show{transform:translate(-50%,0);opacity:1}
-  @media (max-width:520px){.items{padding-left:12px}.dots{display:none}}
+  body{margin:0;padding:16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+  .top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+  h1{font-size:17px;font-weight:600;margin:0}
+  .count{font-size:14px;color:var(--soft)}
+  .bar{height:4px;background:var(--line);border-radius:4px;margin-bottom:16px;overflow:hidden}
+  .fill{height:100%;width:0;background:var(--done);transition:width .4s ease}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  button.day{font:inherit;text-align:left;border:1px solid var(--line);background:var(--tile);border-radius:14px;padding:12px 14px;min-height:92px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:background .25s,color .25s,transform .15s}
+  button.day:hover{transform:translateY(-2px)}
+  button.day:focus-visible{outline:2px solid var(--done);outline-offset:2px}
+  .n{font-size:26px;font-weight:300;line-height:1}
+  .t{font-size:14px;line-height:1.25}
+  button.day[aria-pressed="true"]{background:var(--done);border-color:var(--done);color:#fff}
+  button.day[aria-pressed="true"] .n::after{content:" ✓";font-size:18px}
+  .foot{text-align:right;margin-top:12px}
+  .foot button{font:inherit;font-size:12px;color:var(--soft);background:none;border:0;cursor:pointer;text-decoration:underline}
+  @media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>4.00 Build Tracker</h1>
-  <p class="sub">Tap a day, tick what you've built in Canvas. It remembers, on this browser.</p>
-  <div class="bar" role="progressbar" aria-label="Canvas items built" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="fill" id="fill"></div></div>
-  <div class="meta">
-    <span class="count" id="count">0 of 0 built</span>
-    <div class="tools">
-      <button class="chip" id="fAll" aria-pressed="true">All days</button>
-      <button class="chip" id="fLeft" aria-pressed="false">Still to build</button>
-      <button class="chip" id="reset">Start over</button>
-    </div>
-  </div>
-</header>
-
-<ul class="days" id="days"></ul>
-<p class="empty" id="empty">Every day is built. Go touch grass.</p>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="top"><h1>4.00 Build Tracker</h1><span class="count" id="count"></span></div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="grid" id="grid"></div>
+<div class="foot"><button id="reset">Start over</button></div>
 
 <script>
-const PLAN = [
-  [0,"Module Overview & Setup","",[["Page","Overview"],["Assignment","Reflection Journal setup"]]],
-  [1,"Apply Magic Sauce & Quickwrite","Act. 1",[["Page","Lesson page"],["Discussion","Set A/B/C prompts"]]],
-  [2,"Video: The Big Sort & Polarization Organizer","Act. 2",[["Page","Lesson page"],["Assignment","Notes + organizer"]]],
-  [3,"Survey & Predictions","Act. 3",[["Page","Lesson page"],["Discussion","Prediction grid share"]]],
-  [4,"Vocabulary Sort + Goal-Setting","Act. 4–5",[["Page","Lesson page"],["Assignment","Vocab sort"],["Assignment","Learning goals"]]],
-  [5,"Reading w/ the Grain: Kristof","Act. 6",[["Page","Lesson page"],["Assignment","Annotated PDF/upload"]]],
-  [6,"Reading w/ the Grain: Hauser + Prompts","Act. 6–7",[["Page","Lesson page"],["Discussion","Choose 4 prompts"]]],
-  [7,"Unpacking Sentences + Argument Map: Kristof","Act. 8–9",[["Page","Lesson page"],["Assignment","Argument map"]]],
-  [8,"Argument Map: Hauser + Rhetorical Situation","Act. 9–11",[["Page","Lesson page"],["Discussion","Synthesized responses"]]],
-  [9,"Reading Against the Grain: Both Texts","Act. 12",[["Page","Lesson page"],["Assignment","Checklist upload"]]],
-  [10,"TED Talks: Updating the Conversation","Act. 13",[["Page","Lesson page"],["Assignment","Summary map"],["Discussion","Connections"]]],
-  [11,"Concept Map + Reflection","Act. 14–15",[["Page","Lesson page"],["Assignment","Concept map"],["Assignment","Journal"]]],
-  [12,"Writing Task Breakdown + App Choice","Act. 16–17",[["Page","Lesson page"],["Discussion","App pitch"]]],
-  [13,"App Review Practice: Kialo","Act. 18–20",[["Page","Lesson page"],["Assignment","Kialo organizer"]]],
-  [14,"Drafting the Review","Act. 21–23",[["Assignment","Draft"]]],
-  [15,"Feedback, Edit, Final + Metacog","Act. 24–27",[["Assignment","Peer feedback"],["Assignment","Final review"],["Assignment","Final reflection"]]]
-];
-const KEY = "erwc12-4.00-build-tracker";
-const CHEERS = ["Day done. Nice.","Another one in the books.","Look at you, building things.","That day is officially Canvas-ready."];
+const DAYS = ["Setup","Magic Sauce","The Big Sort","Predictions","Vocab + Goals","Kristof","Hauser","Argument Map I",
+  "Argument Map II","Against the Grain","TED Talks","Concept Map","App Choice","Kialo Practice","Draft","Final"];
+const KEY = "erwc12-4.00-days";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {} };
+const grid = document.getElementById("grid");
 
-let state = {};
-try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { state = {}; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
-
-const list = document.getElementById("days");
-const total = PLAN.reduce((n,d)=>n+d[3].length,0);
-let filterLeft = false;
-
-PLAN.forEach(([day,title,act,items])=>{
-  const li = document.createElement("li");
-  const det = document.createElement("details");
-  det.dataset.day = day;
-  const sum = document.createElement("summary");
-  sum.innerHTML = `<span class="num">${day}</span>
-    <span class="ttl">${title}${act?`<span class="act">${act}</span>`:""}</span>
-    <span class="dots">${items.map(()=>'<span class="dot"></span>').join("")}</span>
-    <span class="chev" aria-hidden="true">▶</span>`;
-  det.appendChild(sum);
-  const box = document.createElement("div");
-  box.className = "items";
-  items.forEach(([type,what],i)=>{
-    const id = `${day}-${i}`;
-    const lab = document.createElement("label");
-    lab.className = "item";
-    lab.innerHTML = `<input type="checkbox" data-id="${id}"><span class="type t-${type}">${type}</span><span class="what">${what}</span>`;
-    const cb = lab.querySelector("input");
-    cb.checked = !!state[id];
-    cb.addEventListener("change",()=>{
-      const wasDone = [...det.querySelectorAll("input")].every(c=>c===cb ? !cb.checked : c.checked);
-      state[id] = cb.checked; save(); render();
-      if (!wasDone && dayDone(det)) toast(CHEERS[Math.floor(Math.random()*CHEERS.length)]);
-    });
-    box.appendChild(lab);
-  });
-  det.appendChild(box);
-  li.appendChild(det);
-  list.appendChild(li);
+DAYS.forEach((title, i) => {
+  const b = document.createElement("button");
+  b.className = "day";
+  b.innerHTML = `<span class="n">${i}</span><span class="t">${title}</span>`;
+  b.setAttribute("aria-pressed", !!done[i]);
+  b.onclick = () => { done[i] = !done[i]; b.setAttribute("aria-pressed", done[i]); save(); render(); };
+  grid.appendChild(b);
 });
 
-function dayDone(det){ return [...det.querySelectorAll("input")].every(c=>c.checked); }
-
 function render(){
-  let built = 0, nextSet = false;
-  list.querySelectorAll("details").forEach(det=>{
-    const boxes = [...det.querySelectorAll("input")];
-    const dots = det.querySelectorAll(".dot");
-    boxes.forEach((c,i)=>{ dots[i].classList.toggle("on",c.checked); c.closest("label").classList.toggle("done",c.checked); if(c.checked) built++; });
-    const done = boxes.every(c=>c.checked);
-    det.classList.toggle("complete",done);
-    const old = det.querySelector(".tag"); if (old) old.remove();
-    if (!done && !nextSet){
-      nextSet = true;
-      const t = document.createElement("span"); t.className = "tag"; t.textContent = "Next up";
-      det.querySelector(".chev").before(t);
-    }
-    det.classList.toggle("hidden", filterLeft && done);
-  });
-  const pct = Math.round(built/total*100);
-  document.getElementById("fill").style.width = pct + "%";
-  const bar = document.querySelector(".bar");
-  bar.setAttribute("aria-valuemax", total); bar.setAttribute("aria-valuenow", built);
-  document.getElementById("count").textContent = built === total
-    ? `All ${total} built. Unit's ready to roll.`
-    : `${built} of ${total} built (${pct}%)`;
-  document.getElementById("empty").style.display = (filterLeft && built === total) ? "block" : "none";
+  const n = DAYS.filter((_, i) => done[i]).length;
+  document.getElementById("count").textContent = n === DAYS.length ? "All built" : `${n} of ${DAYS.length} days built`;
+  document.getElementById("fill").style.width = (n / DAYS.length * 100) + "%";
 }
 
-let toastTimer;
-function toast(msg){
-  const t = document.getElementById("toast");
-  t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"),1800);
-}
-
-const fAll = document.getElementById("fAll"), fLeft = document.getElementById("fLeft");
-fAll.onclick = ()=>{ filterLeft=false; fAll.setAttribute("aria-pressed","true"); fLeft.setAttribute("aria-pressed","false"); render(); };
-fLeft.onclick = ()=>{ filterLeft=true; fLeft.setAttribute("aria-pressed","true"); fAll.setAttribute("aria-pressed","false"); render(); };
-let armed = false, armTimer;
-const resetBtn = document.getElementById("reset");
-resetBtn.onclick = ()=>{
-  if (!Object.values(state).some(Boolean)) { toast("Nothing to clear yet."); return; }
-  if (!armed){ armed = true; resetBtn.textContent = "Tap again to wipe"; clearTimeout(armTimer);
-    armTimer = setTimeout(()=>{ armed=false; resetBtn.textContent="Start over"; },3000); return; }
-  armed = false; resetBtn.textContent = "Start over";
-  state = {}; save();
-  list.querySelectorAll("input").forEach(c=>c.checked=false);
-  render(); toast("Wiped clean. Fresh start.");
+let armed = false;
+const reset = document.getElementById("reset");
+reset.onclick = () => {
+  if (!armed) { armed = true; reset.textContent = "Sure? Tap again"; setTimeout(() => { armed = false; reset.textContent = "Start over"; }, 3000); return; }
+  done = {}; save(); armed = false; reset.textContent = "Start over";
+  grid.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", false));
+  render();
 };
-
 render();
-const first = list.querySelector("details:not(.complete)");
-if (first) first.open = true;
 </script>
 </body>
 </html>
