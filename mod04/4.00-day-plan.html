@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4.00 Day Plan</title>
 <style>
-  :root{--ink:#22272e;--soft:#6b7280;--line:#e5e7eb;--teal:#0b6e75;--done:#2b8a3e;
+  :root{--ink:#1c1c1c;--soft:#6b7280;--line:#e5e7eb;--teal:#1c1c1c;--red:#c8102e;--done:#2b8a3e;
     --page:#e7f5ff;--page-ink:#1864ab;--asg:#fff4e6;--asg-ink:#a64a00;--dis:#f3f0ff;--dis-ink:#5f3dc4}
   *{box-sizing:border-box}
   body{margin:0;padding:4px 2px;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px}
   .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .bar{flex:1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
-  .fill{height:100%;width:0;background:var(--done);transition:width .4s ease}
+  .fill{height:100%;width:0;background:var(--red);transition:width .4s ease}
   .count{font-size:13px;color:var(--soft);white-space:nowrap}
-  .hint{font-size:13px;color:var(--soft);margin:0 0 8px}
+  .hint{font-size:14px;color:var(--soft);margin:0 0 8px}
   .row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
-  .row:nth-child(even){background:#fafafa}
+  .row:nth-child(even){background:#f8f5ee}
   .d{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--teal);color:#fff;transition:background .25s}
   .row.complete .d{background:var(--done)}
   .row.complete .d span{display:none}
@@ -24,7 +24,7 @@
   .act{font-weight:400;color:var(--soft);font-size:13px}
   .chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
   button.chip{font:inherit;font-size:12px;font-weight:700;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;transition:opacity .2s}
-  button.chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  button.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   .Page{background:var(--page);color:var(--page-ink)}
   .Assignment{background:var(--asg);color:var(--asg-ink)}
   .Discussion{background:var(--dis);color:var(--dis-ink)}
