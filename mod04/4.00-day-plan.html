@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4.00 Day Plan</title>
 <style>
-  :root{--ink:#1c1c1c;--soft:#6b7280;--line:#e5e7eb;--teal:#1c1c1c;--red:#c8102e;--done:#2b8a3e;
-    --page:#e7f5ff;--page-ink:#1864ab;--asg:#fff4e6;--asg-ink:#a64a00;--dis:#f3f0ff;--dis-ink:#5f3dc4}
+  :root{--ink:#1c1c1c;--soft:#6b7280;--line:#e5e7eb;--red:#c8102e;--done:#2b8a3e}
   *{box-sizing:border-box}
   body{margin:0;padding:4px 2px;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px}
   .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
@@ -14,75 +13,56 @@
   .fill{height:100%;width:0;background:var(--red);transition:width .4s ease}
   .count{font-size:13px;color:var(--soft);white-space:nowrap}
   .hint{font-size:14px;color:var(--soft);margin:0 0 8px}
-  .row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
-  .row:nth-child(even){background:#f8f5ee}
-  .d{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--teal);color:#fff;transition:background .25s}
+  label.row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+  label.row:nth-child(even){background:#f8f5ee}
+  .d{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--ink);color:#fff;transition:background .25s}
   .row.complete .d{background:var(--done)}
-  .row.complete .d span{display:none}
-  .row.complete .d::after{content:"✓"}
   .ttl{font-weight:600;font-size:15px;line-height:1.3}
   .act{font-weight:400;color:var(--soft);font-size:13px}
-  .chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
-  button.chip{font:inherit;font-size:12px;font-weight:700;border:0;border-radius:6px;padding:4px 8px;cursor:pointer;transition:opacity .2s}
-  button.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-  .Page{background:var(--page);color:var(--page-ink)}
-  .Assignment{background:var(--asg);color:var(--asg-ink)}
-  .Discussion{background:var(--dis);color:var(--dis-ink)}
-  button.chip small{font-weight:400}
-  button.chip[aria-pressed="true"]{background:#ebfbee;color:var(--done);text-decoration:line-through}
-  @media (max-width:640px){.row{grid-template-columns:36px 1fr}.chips{grid-column:2;justify-content:flex-start}}
+  .j{font-size:13px;color:var(--soft);margin-top:2px}
+  .row.complete .ttl{color:var(--soft);text-decoration:line-through}
+  input[type=checkbox]{width:22px;height:22px;accent-color:var(--done);cursor:pointer}
 </style>
 </head>
 <body>
 <div class="top"><div class="bar"><div class="fill" id="fill"></div></div><span class="count" id="count"></span></div>
-<p class="hint">Tap a tag once it's built in Canvas. It remembers, on this browser.</p>
+<p class="hint">Do each day's work in your journal. Tick the box when you finish.</p>
 <div id="rows"></div>
 <script>
 const PLAN = [
-  ["Kickoff & Setup","",[["Page","overview"],["Assignment","journal setup"]]],
-  ["What Your Data Says About You","Activity 1",[["Page"],["Discussion","A/B/C prompts"]]],
-  ["Video: The Big Sort, How We Split Into Sides","Activity 2",[["Page"],["Assignment","notes + organizer"]]],
-  ["Quick Survey & Predictions","Activity 3",[["Page"],["Discussion","prediction grid"]]],
-  ["Word Sort & Set Your Goals","Activities 4–5",[["Page"],["Assignment","word sort"],["Assignment","goals"]]],
-  ["Read Kristof Fairly First","Activity 6",[["Page"],["Assignment","annotated upload"]]],
-  ["Read Hauser Fairly First","Activities 6–7",[["Page"],["Discussion","pick 4 prompts"]]],
-  ["Break Down Sentences & Map Kristof's Argument","Activities 8–9",[["Page"],["Assignment","argument map"]]],
-  ["Map Hauser's Argument & the Audience","Activities 9–11",[["Page"],["Discussion","combined responses"]]],
-  ["Push Back on Both Readings","Activity 12",[["Page"],["Assignment","checklist upload"]]],
-  ["TED Talks: What's New Since Then","Activity 13",[["Page"],["Assignment","summary map"],["Discussion","connections"]]],
-  ["Connect the Ideas & Reflect","Activities 14–15",[["Page"],["Assignment","concept map"],["Assignment","journal"]]],
-  ["Unpack the Writing Task & Pick an App","Activities 16–17",[["Page"],["Discussion","app pitch"]]],
-  ["Practice Review: Kialo","Activities 18–20",[["Page"],["Assignment","Kialo organizer"]]],
-  ["Write Your Draft","Activities 21–23",[["Assignment","draft"]]],
-  ["Feedback, Final Draft & Look Back","Activities 24–27",[["Assignment","peer feedback"],["Assignment","final draft"],["Assignment","reflection"]]]
+  ["Kickoff & Setup","","set up your journal"],
+  ["What Your Data Says About You","Activity 1","quickwrite: A, B or C prompt"],
+  ["Video: The Big Sort, How We Split Into Sides","Activity 2","notes + organizer"],
+  ["Quick Survey & Predictions","Activity 3","prediction grid"],
+  ["Word Sort & Set Your Goals","Activities 4–5","word sort + your goals"],
+  ["Read Kristof Fairly First","Activity 6","annotations"],
+  ["Read Hauser Fairly First","Activities 6–7","answer 4 prompts"],
+  ["Break Down Sentences & Map Kristof's Argument","Activities 8–9","argument map"],
+  ["Map Hauser's Argument & the Audience","Activities 9–11","argument map + responses"],
+  ["Push Back on Both Readings","Activity 12","checklist"],
+  ["TED Talks: What's New Since Then","Activity 13","summary map + connections"],
+  ["Connect the Ideas & Reflect","Activities 14–15","concept map + reflection"],
+  ["Unpack the Writing Task & Pick an App","Activities 16–17","app pitch"],
+  ["Practice Review: Kialo","Activities 18–20","Kialo organizer"],
+  ["Write Your Draft","Activities 21–23","draft"],
+  ["Feedback, Final Draft & Look Back","Activities 24–27","peer feedback + reflection"]
 ];
-const KEY="erwc12-4.00-dayplan";
+const KEY="erwc12-4.00-daydone";
 let st={}; try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const rows=document.getElementById("rows");
-const total=PLAN.reduce((n,d)=>n+d[2].length,0);
-PLAN.forEach(([title,act,items],day)=>{
-  const r=document.createElement("div"); r.className="row";
-  r.innerHTML=`<div class="d"><span>${day}</span></div><div class="ttl">${title}${act?` <span class="act">${act}</span>`:""}</div><div class="chips"></div>`;
-  const chips=r.querySelector(".chips");
-  items.forEach(([type,what],i)=>{
-    const id=`${day}-${i}`, b=document.createElement("button");
-    b.className=`chip ${type}`; b.innerHTML=what?`${type} <small>${what}</small>`:type;
-    b.setAttribute("aria-pressed",!!st[id]);
-    b.onclick=()=>{st[id]=!st[id];b.setAttribute("aria-pressed",st[id]);save();render()};
-    chips.appendChild(b);
-  });
+PLAN.forEach(([title,act,jr],day)=>{
+  const r=document.createElement("label"); r.className="row";
+  r.innerHTML=`<div class="d">${day}</div><div><div class="ttl">${title}${act?` <span class="act">${act}</span>`:""}</div><div class="j">📓 In your journal: ${jr}</div></div><input type="checkbox" aria-label="Day ${day} finished">`;
+  const cb=r.querySelector("input"); cb.checked=!!st[day];
+  cb.onchange=()=>{st[day]=cb.checked;save();render()};
   rows.appendChild(r);
 });
 function render(){
   let n=0;
-  rows.querySelectorAll(".row").forEach(r=>{
-    const bs=[...r.querySelectorAll("button")];
-    bs.forEach(b=>{if(b.getAttribute("aria-pressed")==="true")n++});
-    r.classList.toggle("complete",bs.every(b=>b.getAttribute("aria-pressed")==="true"));
-  });
-  document.getElementById("fill").style.width=(n/total*100)+"%";
-  document.getElementById("count").textContent=n===total?"All built":`${n} of ${total} built`;
+  rows.querySelectorAll(".row").forEach(r=>{const c=r.querySelector("input").checked;if(c)n++;r.classList.toggle("complete",c)});
+  document.getElementById("fill").style.width=(n/PLAN.length*100)+"%";
+  document.getElementById("count").textContent=n===PLAN.length?"All 16 days done":`${n} of ${PLAN.length} days done`;
 }
 render();
 </script>
