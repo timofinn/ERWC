@@ -31,23 +31,23 @@
 </style>
 </head>
 <body>
-<p class="hint"><b>Front:</b> the original App Review. <b>Tap to flip:</b> what it became.</p>
+<p class="hint"><b>Front:</b> the old project. <b>Tap a card</b> to see the new one.</p>
 <div class="grid" id="grid"></div>
 <script>
 const ROWS=[
-  ["Focus","Judges whether one app fixes information overload.","Analyzes how media forms themselves shape what we think and understand."],
-  ["Text Type","The app, treated as a product.","The media form, read as a rhetorical text: podcasts, TikTok, film, longform."],
-  ["Skills","Argument, synthesis, evaluation.","All of those, plus rhetorical analysis and noticing how a format steers your own thinking."],
-  ["Student Role","Consumer writing a review.","Researcher analyzing a form, steelmanning and strawmanning it."],
-  ["Relevance","An abstract tech product.","Their own media habits, the ones running their day."],
-  ["Transfer","Product review writing.","Lifelong media awareness, and the self-control to use it."]
+  ["The Question","Does one app fix information overload?","How do media formats shape what we think?"],
+  ["What You Study","An app, judged like a product on a shelf.","A media form: podcasts, TikTok, film or long articles."],
+  ["Skills","Argue, combine sources, judge.","All of that, plus catching how a format steers your own thinking."],
+  ["Your Role","A shopper writing a review.","A researcher making the best and worst case for a format."],
+  ["Why It Matters","An app you might never open.","The media running your actual day."],
+  ["What Sticks","How to write a product review.","Noticing when your feed is working on you. For life."]
 ];
 const g=document.getElementById("grid");
 ROWS.forEach(([k,a,b])=>{
   const f=document.createElement("div");
   f.className="flip"; f.tabIndex=0; f.setAttribute("role","button"); f.setAttribute("aria-label",`${k}: tap to flip between before and after`);
-  f.innerHTML=`<div class="in"><div class="face front"><span class="lab">Before · App Review</span><div class="k">${k}</div><div class="v">${a}</div><span class="tap">↻ Tap to flip</span></div>
-  <div class="face back"><span class="lab">After · Evaluating the Medium</span><div class="k">${k}</div><div class="v">${b}</div><span class="tap">↻ Flip back</span></div></div>`;
+  f.innerHTML=`<div class="in"><div class="face front"><span class="lab">Before: App Review</span><div class="k">${k}</div><div class="v">${a}</div><span class="tap">↻ Tap to flip</span></div>
+  <div class="face back"><span class="lab">After: New Project</span><div class="k">${k}</div><div class="v">${b}</div><span class="tap">↻ Flip back</span></div></div>`;
   const t=()=>f.classList.toggle("on");
   f.onclick=t; f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}};
   g.appendChild(f);
