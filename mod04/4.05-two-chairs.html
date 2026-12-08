@@ -140,9 +140,13 @@
   details.card[open] summary small { display:none; }
   .card .body { padding: 4px 14px 14px; font-size: 17px; }
   .card .body b { display:block; font: 600 21px/1.3 "EB Garamond", Georgia, serif; color: var(--ink); margin-bottom: 4px; }
-  .tchart th:first-child, .tchart td:first-child { width: 26%; }
-  .tchart td:first-child { font-weight:600; color: var(--oxblood); }
-  .tchart tr.cant td { background: var(--wash); }
+  .tchart { border-collapse: collapse; font-size: 18px; margin: 14px 0 18px; }
+  .tchart th { text-align:center; font: 600 26px/1.2 "EB Garamond", Georgia, serif; letter-spacing:0; text-transform:none; color: var(--ink); border-bottom: 5px solid var(--oxblood); padding: 10px; }
+  .tchart th:first-child { border-bottom-color: transparent; width: 24%; }
+  .tchart td { padding: 14px 16px; border-bottom: 1px dashed var(--rule); }
+  .tchart td:nth-child(2) { border-right: 5px solid var(--oxblood); }
+  .tchart td:first-child { font: 600 13px/1.4 "Source Serif 4", serif; letter-spacing:.12em; text-transform:uppercase; color: var(--oxblood); text-align:right; }
+  .tchart tr.cant td:not(:first-child) { background: var(--wash); font-style: italic; }
   .bank { font-size: 17px; color: var(--muted); }
   @media (max-width: 640px) { .steps4, .rules, .cards { grid-template-columns: 1fr; } .target { font-size: 22px; } }
 </style>
@@ -158,15 +162,30 @@
 <section class="purpose">
   <h2>Purpose</h2>
   <p>Today you pick the moment your final is built on.</p>
-  <p>Garcia's two women circle one goodbye. Yours will circle one moment.</p>
+  <p>Garcia gets inside two heads. Today you practice getting inside two.</p>
   <p class="target">Two people orbit the same emotional center<br>from different points of view.</p>
-  <p>The skill: <strong>see one moment from two sides.</strong></p>
+  <p>The skill: <strong>name what each person worries about, wants, and can't say.</strong></p>
   <div class="pages">
     <div><b>Left page</b>Do Now, T-charts from the rounds</div>
     <div><b>Right page</b>Your moment, your T-chart, 4 lines per voice</div>
   </div>
 </section>
 
+<section>
+  <h2>The Model: Garcia's Two Women</h2>
+  <p class="meta">read it first &middot; this is what your T-charts should look like</p>
+  <div class="frame"><strong>The center:</strong> the goodbye. One leaves, one stays, and both carry it.</div>
+  <table class="tchart">
+    <thead><tr><th></th><th>The daughter (leaving)</th><th>The mother (staying)</th></tr></thead>
+    <tbody>
+      <tr><td>Tone</td><td>determined</td><td>quietly aching</td></tr>
+      <tr><td>What they fear</td><td>the dangers of the trip</td><td>never seeing her again</td></tr>
+      <tr><td>What they desire</td><td>a better life, and to make it there</td><td>her daughter safe, wherever she lands</td></tr>
+      <tr class="cant"><td>What they might be afraid to say to the other</td><td>"I'm scared I won't come back."</td><td>"Don't go."</td></tr>
+    </tbody>
+  </table>
+  <p class="ideas"><em>The last row is in our words, not Garcia's. Neither woman ever says it, and that's why the poems hurt.</em></p>
+</section>
 <section>
   <h2><span class="num">0.</span> Do Now</h2>
   <p class="meta"><b>3 min</b> &middot; Left page, top &middot; alone</p>
@@ -210,30 +229,30 @@
   <h2><span class="num">II.</span> Draw a Card</h2>
   <p class="meta">click one number &middot; no peeking at the others</p>
   <div class="cards">
-    <details class="card"><summary>1<small>click to flip</small></summary><div class="body"><b>Missed curfew</b>Teen: to be trusted.<br>Parent: to know they're safe.</div></details>
-    <details class="card"><summary>2<small>click to flip</small></summary><div class="body"><b>Older sibling moves out</b>The one leaving: a fresh start.<br>The one staying: not to be left alone with it all.</div></details>
-    <details class="card"><summary>3<small>click to flip</small></summary><div class="body"><b>Best friend dates your ex</b>Friend: to be happy without guilt.<br>You: loyalty.</div></details>
-    <details class="card"><summary>4<small>click to flip</small></summary><div class="body"><b>Plans cancelled last minute</b>The one cancelling: a break, no drama.<br>The one waiting: to matter.</div></details>
-    <details class="card"><summary>5<small>click to flip</small></summary><div class="body"><b>Parent's new job in another city</b>Parent: a better life for the family.<br>Teen: to finish senior year with their people.</div></details>
-    <details class="card"><summary>6<small>click to flip</small></summary><div class="body"><b>The friend who didn't get invited</b>Host: one small, easy night.<br>Left-out friend: to know they still count.</div></details>
+    <details class="card"><summary>1<small>click to flip</small></summary><div class="body"><b>Missed curfew</b><u>Teen</u> worries: being treated like a kid. Wants: to be trusted.<br><u>Parent</u> worries: something happened. Wants: to know they're safe.</div></details>
+    <details class="card"><summary>2<small>click to flip</small></summary><div class="body"><b>Older sibling moves out</b><u>The one leaving</u> worries: being the bad guy. Wants: a fresh start.<br><u>The one staying</u> worries: home falling apart. Wants: not to be left alone with it.</div></details>
+    <details class="card"><summary>3<small>click to flip</small></summary><div class="body"><b>Best friend dates your ex</b><u>Friend</u> worries: losing you. Wants: to be happy without guilt.<br><u>You</u> worry: being replaced. Want: loyalty.</div></details>
+    <details class="card"><summary>4<small>click to flip</small></summary><div class="body"><b>Plans cancelled last minute</b><u>The one cancelling</u> worries: being judged. Wants: a break, no drama.<br><u>The one waiting</u> worries: always coming second. Wants: to matter.</div></details>
+    <details class="card"><summary>5<small>click to flip</small></summary><div class="body"><b>Parent's new job in another city</b><u>Parent</u> worries: failing the family. Wants: a better life for them.<br><u>Teen</u> worries: starting over at 17. Wants: senior year with their people.</div></details>
+    <details class="card"><summary>6<small>click to flip</small></summary><div class="body"><b>The friend who didn't get invited</b><u>Host</u> worries: drama either way. Wants: one small, easy night.<br><u>Left-out friend</u> worries: being forgotten. Wants: to know they still count.</div></details>
   </div>
 </section>
 
 <section>
   <h2><span class="num">III.</span> T-Chart the Round</h2>
   <p class="meta"><b>3 min</b> after each round &middot; Left page &middot; one chart per card</p>
-  <p>Copy this chart for your card. Here's mine for card 1.</p>
+  <p>Get inside both heads. Copy this chart for your card. Here's mine for card 1.</p>
   <table class="tchart">
-    <thead><tr><th>Row</th><th>Jess (17)</th><th>Her dad</th></tr></thead>
+    <thead><tr><th></th><th>Jess (17)</th><th>Her dad</th></tr></thead>
     <tbody>
       <tr><td>Tone</td><td>defensive</td><td>protective</td></tr>
-      <tr><td>Concerns</td><td>being treated like a kid</td><td>something happened to her</td></tr>
-      <tr><td>Desires</td><td>to be trusted</td><td>to stop picturing the worst</td></tr>
-      <tr class="cant"><td>Can't say out loud</td><td>"I was scared too."</td><td>"I was crying before you got home."</td></tr>
+      <tr><td>What they fear</td><td>being treated like a kid</td><td>something happened to her</td></tr>
+      <tr><td>What they desire</td><td>to be trusted</td><td>to stop picturing the worst</td></tr>
+      <tr class="cant"><td>What they might be afraid to say to the other</td><td>"I was scared too."</td><td>"I was crying before you got home."</td></tr>
     </tbody>
   </table>
   <p class="bank"><em>Tone words:</em> defensive &middot; guilty &middot; hopeful &middot; bitter &middot; protective &middot; numb &middot; proud</p>
-  <div class="note"><strong>The last row is where the split lives.</strong> What each one can't say is what your poems get to say.</div>
+  <div class="note"><strong>The last row is where the split lives.</strong> Write it to the other person, in "I" and "you." What each one can't say is what your poems get to say.</div>
 </section>
 
 <section>
@@ -251,7 +270,7 @@
 <section>
   <h2>Success Looks Like</h2>
   <ul class="check">
-    <li>At least one T-chart from a round, all four rows filled</li>
+    <li>At least one T-chart from a round, all four rows filled, last row written to the other person</li>
     <li>Your own moment named, with its T-chart</li>
     <li>4 lines per voice, both voices circling the same moment</li>
   </ul>
