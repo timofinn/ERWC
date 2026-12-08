@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.05 | Two Chairs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF7EE;
+    --card: #FFFDF8;
+    --ink: #2A2724;
+    --muted: #6B6358;
+    --oxblood: #7A2E2A;
+    --gold: #B8975A;
+    --rule: #DCD2BF;
+    --wash: #F3ECDD;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 20px/1.6 "Source Serif 4", Georgia, serif;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 40px 24px 64px; }
+
+  /* Masthead */
+  header { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 24px; margin-bottom: 8px; }
+  .kicker { font: 600 13px/1 "Source Serif 4", serif; letter-spacing: .18em; text-transform: uppercase; color: var(--oxblood); }
+  h1 { font: 600 44px/1.1 "EB Garamond", Georgia, serif; margin: 10px 0 6px; }
+  .ornament { color: var(--gold); letter-spacing: .5em; font-size: 14px; }
+
+  /* Sections */
+  section { padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: 0; }
+  h2 {
+    font: 600 30px/1.2 "EB Garamond", Georgia, serif;
+    margin: 0 0 4px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  h2 .num { color: var(--oxblood); font-style: italic; font-weight: 500; }
+  .meta { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  .meta b { color: var(--oxblood); font-weight: 600; }
+  h3 { font: 600 22px/1.3 "EB Garamond", Georgia, serif; margin: 24px 0 8px; }
+  p { margin: 0 0 12px; }
+  em { color: var(--muted); }
+
+  /* Purpose */
+  .purpose p { margin: 0 0 4px; }
+  .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pages div { background: var(--card); border: 1px solid var(--rule); padding: 12px 14px; font-size: 16px; }
+  .pages b { display: block; font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--oxblood); }
+
+  /* Fill-in lines */
+  .frame { background: var(--card); border-left: 3px solid var(--oxblood); padding: 14px 18px; margin: 12px 0; }
+  .blank { display: inline-block; min-width: 110px; border-bottom: 1px solid var(--ink); }
+
+  /* Quote / model */
+  blockquote {
+    margin: 16px 0; padding: 4px 0 4px 20px;
+    border-left: 1px solid var(--gold);
+    font-style: italic; color: var(--ink);
+  }
+  blockquote cite { display: block; font-style: normal; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 6px; }
+  .ideas { font-size: 15px; color: var(--muted); }
+
+  /* STAR table */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 16px; }
+  th { text-align: left; font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--ink); }
+  td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .star td:first-child { width: 34%; }
+  .letter { font: 600 32px/1 "EB Garamond", serif; color: var(--oxblood); margin-right: 2px; }
+
+  /* Model answer */
+  .compare { display: grid; gap: 12px; }
+  .bad, .good { background: var(--card); border: 1px solid var(--rule); padding: 14px 18px; }
+  .bad { opacity: .85; }
+  .tag { font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .good .tag { color: var(--oxblood); }
+  .good p { margin: 0 0 6px; }
+  .good b { color: var(--oxblood); font-family: "EB Garamond", serif; font-size: 20px; }
+
+  /* Steps */
+  ol.steps { padding-left: 22px; margin: 0 0 12px; }
+  ol.steps li { margin-bottom: 6px; padding-left: 4px; }
+  ol.steps li::marker { color: var(--oxblood); font-weight: 600; }
+  .note { background: var(--wash); padding: 12px 16px; font-size: 16px; margin: 12px 0; }
+
+  /* Question list */
+  .q { padding: 12px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 34px 1fr; gap: 6px; }
+  .q:last-child { border-bottom: 0; }
+  .q .n { font: 500 22px/1.2 "EB Garamond", serif; font-style: italic; color: var(--oxblood); }
+  .q strong { display: block; font-weight: 600; }
+  .q span { color: var(--muted); font-size: 16px; }
+  .group { font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 18px 0 0; }
+  .closer { text-align: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 20px; color: var(--oxblood); margin-top: 18px; }
+
+  .draft td { height: 52px; }
+  .example { font-size: 15px; color: var(--muted); }
+
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { padding: 6px 0 6px 28px; position: relative; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: var(--oxblood); }
+
+  footer { text-align: center; color: var(--gold); letter-spacing: .5em; padding-top: 12px; }
+
+  .sort td { width: 33%; }
+  .push { color: #A33A2C; } .pull { color: #4E3A8E; } .stay { color: #2E6B47; }
+  .draw { display: flex; gap: 14px; align-items: flex-start; }
+  .draw .ic { flex: none; font: 600 30px/1 "EB Garamond", Georgia, serif; color: var(--gold); }
+
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    .page { padding: 28px 16px 48px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 25px; }
+    .pages { grid-template-columns: 1fr; }
+    .draft { font-size: 14px; }
+  }
+
+  .target { text-align:center; font: italic 500 26px/1.35 "EB Garamond", Georgia, serif; color: var(--oxblood); background: var(--wash); padding: 16px 20px; margin: 16px 0 4px; }
+  .chairs { display:block; width:100%; max-width:560px; height:auto; margin: 8px auto 4px; }
+  .steps4 { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; margin: 14px 0; }
+  .step { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--gold); padding: 12px 16px; }
+  .step .hd { font: 600 14px/1.4 "Source Serif 4", serif; letter-spacing:.14em; text-transform:uppercase; color: var(--oxblood); }
+  .step .hd span { float:right; color: var(--muted); letter-spacing:.06em; }
+  .step p { margin: 6px 0 0; }
+  .rules { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; font-size:17px; }
+  .rules div { background: var(--wash); padding: 10px 12px; }
+  .cards { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px; }
+  details.card { background: var(--card); border: 1px solid var(--rule); min-height: 120px; }
+  details.card summary { list-style:none; cursor:pointer; text-align:center; padding: 22px 8px; font: 600 54px/1 "EB Garamond", Georgia, serif; color: var(--gold); }
+  details.card summary::-webkit-details-marker { display:none; }
+  details.card summary small { display:block; font: 500 13px/1.6 "Source Serif 4", serif; letter-spacing:.14em; text-transform:uppercase; color: var(--muted); }
+  details.card[open] summary { font-size: 22px; padding: 10px 8px 0; color: var(--oxblood); }
+  details.card[open] summary small { display:none; }
+  .card .body { padding: 4px 14px 14px; font-size: 17px; }
+  .card .body b { display:block; font: 600 21px/1.3 "EB Garamond", Georgia, serif; color: var(--ink); margin-bottom: 4px; }
+  .tchart th:first-child, .tchart td:first-child { width: 26%; }
+  .tchart td:first-child { font-weight:600; color: var(--oxblood); }
+  .tchart tr.cant td { background: var(--wash); }
+  .bank { font-size: 17px; color: var(--muted); }
+  @media (max-width: 640px) { .steps4, .rules, .cards { grid-template-columns: 1fr; } .target { font-size: 22px; } }
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+  <div class="kicker">4.00 &middot; On Leaving | On Staying Behind</div>
+  <h1>4.05 | Two Chairs</h1>
+  <div class="ornament">&#10070; &#10070; &#10070;</div>
+</header>
+
+<section class="purpose">
+  <h2>Purpose</h2>
+  <p>Today you pick the moment your final is built on.</p>
+  <p>Garcia's two women circle one goodbye. Yours will circle one moment.</p>
+  <p class="target">Two people orbit the same emotional center<br>from different points of view.</p>
+  <p>The skill: <strong>see one moment from two sides.</strong></p>
+  <div class="pages">
+    <div><b>Left page</b>Do Now, T-charts from the rounds</div>
+    <div><b>Right page</b>Your moment, your T-chart, 4 lines per voice</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">0.</span> Do Now</h2>
+  <p class="meta"><b>3 min</b> &middot; Left page, top &middot; alone</p>
+  <ol class="steps">
+    <li>Title both pages <strong>4.05 | Two Chairs</strong>.</li>
+    <li>List <strong>three moments two people saw differently.</strong> A fight, a goodbye, a call from the ref. Real or made up.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="num">I.</span> Two Chairs</h2>
+  <p class="meta"><b>about 8 min a round</b> &middot; partners, out loud &middot; Mr. Finn models round 1</p>
+  <svg class="chairs" viewBox="0 0 560 190" role="img" aria-labelledby="chT">
+    <title id="chT">Two chairs facing each other, labeled Voice A and Voice B, with a circle between them labeled the moment</title>
+    <g fill="none" stroke="#7A2E2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M70 40 v80 h70 v50 M70 120 v50 M70 120 h70"/>
+      <path d="M490 40 v80 h-70 v50 M490 120 v50 M490 120 h-70"/>
+    </g>
+    <circle cx="280" cy="95" r="52" fill="#F3ECDD" stroke="#B8975A" stroke-width="3" stroke-dasharray="6 6"/>
+    <text x="280" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#2A2724">the</text>
+    <text x="280" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#2A2724">moment</text>
+    <path d="M160 95 h50 M400 95 h-50" stroke="#B8975A" stroke-width="3" marker-end="url(#ar)"/>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B8975A"/></marker></defs>
+    <text x="105" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#7A2E2A">Voice A</text>
+    <text x="455" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#7A2E2A">Voice B</text>
+  </svg>
+  <div class="rules">
+    <div><strong>A</strong> = the partner closer to the door.</div>
+    <div>B picks a card number, <strong>1 to 6</strong>, without looking. Click it.</div>
+    <div>A speaks first. Switch when Mr. Finn calls <strong>"switch."</strong></div>
+  </div>
+  <div class="steps4">
+    <div class="step"><div class="hd">1 &middot; Speak <span>60 sec each</span></div><p>"When ___ happened, I felt ___ because I wanted ___."</p></div>
+    <div class="step"><div class="hd">2 &middot; Mirror <span>30 sec each</span></div><p>Say back what you heard: "So for you, the moment meant ___."</p></div>
+    <div class="step"><div class="hd">3 &middot; Center <span>1 min together</span></div><p>Agree on one line: "The one thing we both cared about was ___."</p></div>
+    <div class="step"><div class="hd">4 &middot; Test <span>30 sec</span></div><p>One moment? Each person wants something? Both could be right? Three yeses = a poem.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">II.</span> Draw a Card</h2>
+  <p class="meta">click one number &middot; no peeking at the others</p>
+  <div class="cards">
+    <details class="card"><summary>1<small>click to flip</small></summary><div class="body"><b>Missed curfew</b>Teen: to be trusted.<br>Parent: to know they're safe.</div></details>
+    <details class="card"><summary>2<small>click to flip</small></summary><div class="body"><b>Older sibling moves out</b>The one leaving: a fresh start.<br>The one staying: not to be left alone with it all.</div></details>
+    <details class="card"><summary>3<small>click to flip</small></summary><div class="body"><b>Best friend dates your ex</b>Friend: to be happy without guilt.<br>You: loyalty.</div></details>
+    <details class="card"><summary>4<small>click to flip</small></summary><div class="body"><b>Plans cancelled last minute</b>The one cancelling: a break, no drama.<br>The one waiting: to matter.</div></details>
+    <details class="card"><summary>5<small>click to flip</small></summary><div class="body"><b>Parent's new job in another city</b>Parent: a better life for the family.<br>Teen: to finish senior year with their people.</div></details>
+    <details class="card"><summary>6<small>click to flip</small></summary><div class="body"><b>The friend who didn't get invited</b>Host: one small, easy night.<br>Left-out friend: to know they still count.</div></details>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">III.</span> T-Chart the Round</h2>
+  <p class="meta"><b>3 min</b> after each round &middot; Left page &middot; one chart per card</p>
+  <p>Copy this chart for your card. Here's mine for card 1.</p>
+  <table class="tchart">
+    <thead><tr><th>Row</th><th>Jess (17)</th><th>Her dad</th></tr></thead>
+    <tbody>
+      <tr><td>Tone</td><td>defensive</td><td>protective</td></tr>
+      <tr><td>Concerns</td><td>being treated like a kid</td><td>something happened to her</td></tr>
+      <tr><td>Desires</td><td>to be trusted</td><td>to stop picturing the worst</td></tr>
+      <tr class="cant"><td>Can't say out loud</td><td>"I was scared too."</td><td>"I was crying before you got home."</td></tr>
+    </tbody>
+  </table>
+  <p class="bank"><em>Tone words:</em> defensive &middot; guilty &middot; hopeful &middot; bitter &middot; protective &middot; numb &middot; proud</p>
+  <div class="note"><strong>The last row is where the split lives.</strong> What each one can't say is what your poems get to say.</div>
+</section>
+
+<section>
+  <h2><span class="num">IV.</span> Lock Your Moment</h2>
+  <p class="meta"><b>10 min</b> &middot; Right page &middot; alone</p>
+  <ol class="steps">
+    <li>Pick <strong>your own</strong> shared moment. Any moment works. Invented people are fine; Garcia's were.</li>
+    <li>Make a T-chart for it, same four rows.</li>
+    <li>Write <strong>4 lines in each voice.</strong> Every line starts the same way:</li>
+  </ol>
+  <div class="frame">When <span class="blank"></span> happened, I <span class="blank"></span> .</div>
+  <p class="ideas"><em>Stuck? Take card 1. You can swap it Monday.</em></p>
+</section>
+
+<section>
+  <h2>Success Looks Like</h2>
+  <ul class="check">
+    <li>At least one T-chart from a round, all four rows filled</li>
+    <li>Your own moment named, with its T-chart</li>
+    <li>4 lines per voice, both voices circling the same moment</li>
+  </ul>
+  <p class="ideas"><em>Timing: Do Now 3 &middot; model 5 &middot; two rounds with charts 22 &middot; lock your moment 10 &middot; about 6 for moving, about 9 of buffer (or a third round).</em></p>
+</section>
+<footer>&#10070; &#10070; &#10070;</footer>
+</main>
+</body>
+</html>
