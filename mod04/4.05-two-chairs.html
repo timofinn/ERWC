@@ -1,168 +1,164 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4.05 | Two Chairs</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #FBF7EE;
-    --card: #FFFDF8;
-    --ink: #2A2724;
-    --muted: #6B6358;
-    --oxblood: #7A2E2A;
-    --gold: #B8975A;
-    --rule: #DCD2BF;
-    --wash: #F3ECDD;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 20px/1.6 "Source Serif 4", Georgia, serif;
-  }
-  .page { max-width: 880px; margin: 0 auto; padding: 40px 24px 64px; }
+/* VOICE: a field guide for feelings: calm, plain, a little dry
+   IDEA: two chairs, one moment; the page slides between two sides
+   PICTURE: the before/after slider, flanked by two paintings of empty chairs
+   COLOUR and TYPE: forest #1e322f, cream #f3eee3, terracotta #b5574a; Instrument Serif over Albert Sans
+   LAYOUT: one column, big serif section heads with small terracotta eyebrows, cards in grids */
+:root{--forest:#1e322f;--cream:#f3eee3;--card:#fffcf5;--clay:#b5574a;--moss:#5c6b66;--line:#1e322f26;--wash:#e7e0d0;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--forest);font:19px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0}
+.eyeb{color:var(--clay);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px}
+h2{font-size:clamp(36px,6vw,52px);line-height:1;margin-bottom:10px}
+h2 i{color:var(--clay)}
+.meta{font-size:14px;color:var(--moss);margin:0 0 16px}
+.meta b{color:var(--forest)}
+section{padding:44px 0 0}
+p{margin:0 0 12px}
+.fb{font-size:14px;color:var(--moss);margin:8px 0 0}
+.ph{display:grid;place-items:center;text-align:center;padding:16px;border-radius:16px;background:var(--wash);border:1px dashed #1e322f55;font-size:15px;color:var(--moss)}
+.ph b{display:block;color:var(--forest);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 
-  /* Masthead */
-  header { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 24px; margin-bottom: 8px; }
-  .kicker { font: 600 13px/1 "Source Serif 4", serif; letter-spacing: .18em; text-transform: uppercase; color: var(--oxblood); }
-  h1 { font: 600 44px/1.1 "EB Garamond", Georgia, serif; margin: 10px 0 6px; }
-  .ornament { color: var(--gold); letter-spacing: .5em; font-size: 14px; }
+/* hero */
+.hero{background:linear-gradient(180deg,rgba(30,50,47,.35),rgba(30,50,47,.82)),radial-gradient(circle at 30% 35%,#6f8a63,#2c4a3f 60%,#1e322f);color:var(--cream);text-align:center;padding:52px 20px 40px}
+.emb{width:84px;margin:0 auto 10px;display:block}
+.hero .k{font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-size:clamp(52px,10vw,96px);line-height:.95;margin:8px 0 12px}
+.hero p{max-width:560px;margin:0 auto}
+.hero .phl{font-size:13px;opacity:.75;margin-top:18px}
 
-  /* Sections */
-  section { padding: 28px 0; border-bottom: 1px solid var(--rule); }
-  section:last-of-type { border-bottom: 0; }
-  h2 {
-    font: 600 30px/1.2 "EB Garamond", Georgia, serif;
-    margin: 0 0 4px;
-    display: flex; align-items: baseline; gap: 12px;
-  }
-  h2 .num { color: var(--oxblood); font-style: italic; font-weight: 500; }
-  .meta { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
-  .meta b { color: var(--oxblood); font-weight: 600; }
-  h3 { font: 600 22px/1.3 "EB Garamond", Georgia, serif; margin: 24px 0 8px; }
-  p { margin: 0 0 12px; }
-  em { color: var(--muted); }
+/* purpose */
+.target{font:italic 400 clamp(26px,4vw,34px)/1.2 "Instrument Serif",serif;background:var(--forest);color:var(--cream);border-radius:16px;padding:20px 24px;margin:16px 0 14px;text-align:center}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pages div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:16px}
+.pages b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
 
-  /* Purpose */
-  .purpose p { margin: 0 0 4px; }
-  .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-  .pages div { background: var(--card); border: 1px solid var(--rule); padding: 12px 14px; font-size: 16px; }
-  .pages b { display: block; font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--oxblood); }
+/* paintings */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.two .ph{aspect-ratio:4/5}
 
-  /* Fill-in lines */
-  .frame { background: var(--card); border-left: 3px solid var(--oxblood); padding: 14px 18px; margin: 12px 0; }
-  .blank { display: inline-block; min-width: 110px; border-bottom: 1px solid var(--ink); }
+/* slider */
+.ba{position:relative;aspect-ratio:16/8;border-radius:16px;overflow:hidden;margin-top:14px;user-select:none;touch-action:pan-y}
+.ba .a,.ba .b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px 56px;font:italic 400 clamp(22px,3.6vw,32px)/1.2 "Instrument Serif",serif}
+.ba .a{background:#cfd9c4}.ba .b{background:var(--forest);color:var(--cream);clip-path:inset(0 0 0 50%)}
+.ba .lab{position:absolute;top:12px;font:700 12px "Albert Sans";letter-spacing:.1em;text-transform:uppercase;background:var(--cream);color:var(--forest);padding:4px 12px;border-radius:999px;z-index:2}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--cream);z-index:2;pointer-events:none}
+.ba .bar::after{content:"\2194";position:absolute;top:50%;left:-22px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--cream);color:var(--forest);display:grid;place-items:center;font-size:20px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.ba input:focus-visible+.bar::after{outline:3px solid var(--clay)}
 
-  /* Quote / model */
-  blockquote {
-    margin: 16px 0; padding: 4px 0 4px 20px;
-    border-left: 1px solid var(--gold);
-    font-style: italic; color: var(--ink);
-  }
-  blockquote cite { display: block; font-style: normal; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 6px; }
-  .ideas { font-size: 15px; color: var(--muted); }
+/* photo */
+.shot{margin:14px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:16px}
+.shot figcaption{font-size:13px;color:var(--moss);margin-top:6px}
 
-  /* STAR table */
-  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 16px; }
-  th { text-align: left; font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--ink); }
-  td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .star td:first-child { width: 34%; }
-  .letter { font: 600 32px/1 "EB Garamond", serif; color: var(--oxblood); margin-right: 2px; }
+.road{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;margin-bottom:16px}
+.road .shot{margin:0}
 
-  /* Model answer */
-  .compare { display: grid; gap: 12px; }
-  .bad, .good { background: var(--card); border: 1px solid var(--rule); padding: 14px 18px; }
-  .bad { opacity: .85; }
-  .tag { font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .good .tag { color: var(--oxblood); }
-  .good p { margin: 0 0 6px; }
-  .good b { color: var(--oxblood); font-family: "EB Garamond", serif; font-size: 20px; }
+/* steps & frames */
+ol.steps{padding-left:24px;margin:0 0 12px}
+ol.steps li{margin-bottom:6px}
+ol.steps li::marker{color:var(--clay);font-weight:700}
+.frame{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--clay);border-radius:10px;padding:12px 16px;margin:12px 0}
+.blank{display:inline-block;min-width:110px;border-bottom:1.5px solid var(--forest)}
+.note{background:var(--wash);border-radius:12px;padding:12px 16px;font-size:16px;margin:12px 0}
+.bank{font-size:16px;color:var(--moss)}
 
-  /* Steps */
-  ol.steps { padding-left: 22px; margin: 0 0 12px; }
-  ol.steps li { margin-bottom: 6px; padding-left: 4px; }
-  ol.steps li::marker { color: var(--oxblood); font-weight: 600; }
-  .note { background: var(--wash); padding: 12px 16px; font-size: 16px; margin: 12px 0; }
+/* round */
+.chairs{display:block;width:100%;max-width:520px;height:auto;margin:6px auto}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:16px}
+.rules div{background:var(--wash);border-radius:12px;padding:10px 12px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.step{border-top:1px solid var(--line);padding-top:10px}
+.step .n{font:400 40px/1 "Instrument Serif",serif;color:var(--clay)}
+.step h3{font-size:26px;line-height:1.1}
+.step small{display:block;color:var(--moss);font-size:13px;margin-bottom:6px}
+.step p{font-size:16px;margin:0}
+.media{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:6px}
+.media .ph{aspect-ratio:16/9}
+.aud{display:flex;align-items:center;gap:12px;background:var(--forest);color:var(--cream);border-radius:999px;padding:8px 18px 8px 8px;align-self:center;font-size:15px}
+.aud span:first-child{flex:none;width:44px;height:44px;border-radius:50%;background:var(--clay);display:grid;place-items:center}
 
-  /* Question list */
-  .q { padding: 12px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 34px 1fr; gap: 6px; }
-  .q:last-child { border-bottom: 0; }
-  .q .n { font: 500 22px/1.2 "EB Garamond", serif; font-style: italic; color: var(--oxblood); }
-  .q strong { display: block; font-weight: 600; }
-  .q span { color: var(--muted); font-size: 16px; }
-  .group { font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 18px 0 0; }
-  .closer { text-align: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 20px; color: var(--oxblood); margin-top: 18px; }
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.card summary{list-style:none;cursor:pointer;min-height:120px;display:grid;place-items:center;align-content:center;background:linear-gradient(135deg,#9db08f,#4e6b5c);color:var(--cream);font:400 60px/1 "Instrument Serif",serif}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary small{font:700 12px "Albert Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-top:6px}
+details.card[open] summary{min-height:0;padding:10px;font-size:26px}
+details.card[open] summary small{display:none}
+.card .body{padding:12px 16px 16px;font-size:16px}
+.card .body b{display:block;font:400 26px/1.1 "Instrument Serif",serif;margin-bottom:6px}
 
-  .draft td { height: 52px; }
-  .example { font-size: 15px; color: var(--muted); }
+/* t-chart */
+.tchart{width:100%;border-collapse:collapse;font-size:17px;margin:14px 0 16px;background:var(--card);border-radius:16px;overflow:hidden}
+.tchart th{font:400 26px/1.1 "Instrument Serif",serif;padding:14px 12px;border-bottom:3px solid var(--forest);text-align:center}
+.tchart th:first-child{width:24%}
+.tchart td{padding:12px 14px;border-bottom:1px dashed var(--line);vertical-align:top}
+.tchart td:nth-child(2){border-right:3px solid var(--forest)}
+.tchart td:first-child{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);text-align:right}
+.tchart tr.cant td:not(:first-child){background:var(--wash);font-style:italic}
 
-  ul.check { list-style: none; padding: 0; margin: 0; }
-  ul.check li { padding: 6px 0 6px 28px; position: relative; }
-  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: var(--oxblood); }
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li::before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border:2px solid var(--clay);border-radius:5px}
+footer{text-align:center;padding:40px 0 50px;color:var(--moss)}
+footer svg{width:44px}
 
-  footer { text-align: center; color: var(--gold); letter-spacing: .5em; padding-top: 12px; }
-
-  .sort td { width: 33%; }
-  .push { color: #A33A2C; } .pull { color: #4E3A8E; } .stay { color: #2E6B47; }
-  .draw { display: flex; gap: 14px; align-items: flex-start; }
-  .draw .ic { flex: none; font: 600 30px/1 "EB Garamond", Georgia, serif; color: var(--gold); }
-
-  @media (max-width: 560px) {
-    body { font-size: 17px; }
-    .page { padding: 28px 16px 48px; }
-    h1 { font-size: 34px; }
-    h2 { font-size: 25px; }
-    .pages { grid-template-columns: 1fr; }
-    .draft { font-size: 14px; }
-  }
-
-  .target { text-align:center; font: italic 500 26px/1.35 "EB Garamond", Georgia, serif; color: var(--oxblood); background: var(--wash); padding: 16px 20px; margin: 16px 0 4px; }
-  .chairs { display:block; width:100%; max-width:560px; height:auto; margin: 8px auto 4px; }
-  .steps4 { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; margin: 14px 0; }
-  .step { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--gold); padding: 12px 16px; }
-  .step .hd { font: 600 14px/1.4 "Source Serif 4", serif; letter-spacing:.14em; text-transform:uppercase; color: var(--oxblood); }
-  .step .hd span { float:right; color: var(--muted); letter-spacing:.06em; }
-  .step p { margin: 6px 0 0; }
-  .rules { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; font-size:17px; }
-  .rules div { background: var(--wash); padding: 10px 12px; }
-  .cards { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px; }
-  details.card { background: var(--card); border: 1px solid var(--rule); min-height: 120px; }
-  details.card summary { list-style:none; cursor:pointer; text-align:center; padding: 22px 8px; font: 600 54px/1 "EB Garamond", Georgia, serif; color: var(--gold); }
-  details.card summary::-webkit-details-marker { display:none; }
-  details.card summary small { display:block; font: 500 13px/1.6 "Source Serif 4", serif; letter-spacing:.14em; text-transform:uppercase; color: var(--muted); }
-  details.card[open] summary { font-size: 22px; padding: 10px 8px 0; color: var(--oxblood); }
-  details.card[open] summary small { display:none; }
-  .card .body { padding: 4px 14px 14px; font-size: 17px; }
-  .card .body b { display:block; font: 600 21px/1.3 "EB Garamond", Georgia, serif; color: var(--ink); margin-bottom: 4px; }
-  .tchart { border-collapse: collapse; font-size: 18px; margin: 14px 0 18px; }
-  .tchart th { text-align:center; font: 600 26px/1.2 "EB Garamond", Georgia, serif; letter-spacing:0; text-transform:none; color: var(--ink); border-bottom: 5px solid var(--oxblood); padding: 10px; }
-  .tchart th:first-child { border-bottom-color: transparent; width: 24%; }
-  .tchart td { padding: 14px 16px; border-bottom: 1px dashed var(--rule); }
-  .tchart td:nth-child(2) { border-right: 5px solid var(--oxblood); }
-  .tchart td:first-child { font: 600 13px/1.4 "Source Serif 4", serif; letter-spacing:.12em; text-transform:uppercase; color: var(--oxblood); text-align:right; }
-  .tchart tr.cant td:not(:first-child) { background: var(--wash); font-style: italic; }
-  .bank { font-size: 17px; color: var(--muted); }
-  @media (max-width: 640px) { .steps4, .rules, .cards { grid-template-columns: 1fr; } .target { font-size: 22px; } }
+summary:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+@media(max-width:680px){
+  body{font-size:17px}
+  .pages,.two,.media,.rules,.cards,.road{grid-template-columns:1fr}
+  .road .shot img{max-width:360px;margin:0 auto}
+  .steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ba{aspect-ratio:4/3}
+  .tchart{font-size:15px}.tchart th{font-size:20px}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:14px}
+  .hero{background:#fff;color:#000;padding:10px 0;border-bottom:2px solid #000}
+  .target{background:#fff;color:#000;border:2px solid #000}
+  .ba input,.ba .bar,.aud,.media,.two,.fb,.phl{display:none}
+  .shot img{max-width:60%;filter:grayscale(1)}
+  .ba{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ba .a,.ba .b{position:static;clip-path:none;background:#fff;color:#000;border:1px solid #000;padding:12px}
+  .ba .lab{position:static}
+  details.card summary{background:#fff;color:#000;min-height:0;font-size:24px}
+  section{break-inside:avoid-page;padding-top:18px}
+}
 </style>
 </head>
 <body>
-<main class="page">
-<header>
-  <div class="kicker">4.00 &middot; On Leaving | On Staying Behind</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ch" viewBox="0 0 200 110"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path d="M30 20v80M30 60h40v40M70 60V35"/><path d="M30 60l-6 40"/>
+    <path d="M170 20v80M170 60h-40v40M130 60V35"/><path d="M170 60l6 40"/>
+    <path d="M100 10v90" stroke-dasharray="4 7" opacity=".5"/></g></symbol>
+</svg>
+
+<header class="hero">
+  <svg class="emb" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="60" rx="46" ry="56" fill="none" stroke="currentColor" stroke-width="2"/><svg x="10" y="35" width="80" height="50" viewBox="0 0 200 110"><use href="#ch"/></svg></svg>
+  <div class="k">4.00 &middot; On Leaving | On Staying Behind</div>
   <h1>4.05 | Two Chairs</h1>
-  <div class="ornament">&#10070; &#10070; &#10070;</div>
+  <p>Garcia gets inside two heads. Today you practice getting inside two.</p>
 </header>
 
-<section class="purpose">
-  <h2>Purpose</h2>
-  <p>Today you practice the move your final is built on.</p>
-  <p>Garcia gets inside two heads. Today you practice getting inside two.</p>
+<main class="wrap">
+
+<section>
+  <p class="eyeb">Purpose</p>
+  <h2>Practice for your final poems.</h2>
   <p class="target">Two people orbit the same emotional center<br>from different points of view.</p>
   <p>The skill: <strong>name what each person worries about, wants, and can't say.</strong></p>
   <div class="pages">
@@ -172,7 +168,19 @@
 </section>
 
 <section>
-  <h2>The Model: Garcia's Two Women</h2>
+  <p class="eyeb">Look first &middot; 2 min with your partner</p>
+  <h2>Back to back.</h2>
+  <figure class="shot">
+    <img src="img/4.05-milov-love.jpg" alt="A metal-frame sculpture of two adults sitting back to back in the desert, heads down. Inside each wire body, a small child reaches through toward the other.">
+    <figcaption>Alexander Milov, <i>Love</i>, 2015</figcaption>
+  </figure>
+  <p class="frame"><strong>Talk:</strong> The grown-ups won't turn around. What is each kid inside trying to say?</p>
+  <p class="fb">Image won't load? Two wire adults sit back to back, sulking. Inside each one, a small child reaches through the bars toward the other.</p>
+</section>
+
+<section>
+  <p class="eyeb">The model</p>
+  <h2>Garcia's two women.</h2>
   <p class="meta">how to set up the T-chart</p>
   <ol class="steps">
     <li>Draw one line <strong>across the top</strong> of your page and one line <strong>down the middle</strong>. That's the T.</li>
@@ -190,10 +198,12 @@
       <tr class="cant"><td>What they might be afraid to say to the other</td><td>"I'm scared I won't come back."</td><td>"Don't go."</td></tr>
     </tbody>
   </table>
-  <p class="ideas"><em>The last row is in our words, not Garcia's. Neither woman ever says it, and that's why the poems hurt.</em></p>
+  <p class="bank"><em>The last row is in our words, not Garcia's. Neither woman ever says it, and that's why the poems hurt.</em></p>
 </section>
+
 <section>
-  <h2><span class="num">0.</span> Do Now</h2>
+  <p class="eyeb">0 &middot; Do Now</p>
+  <h2>Three moments.</h2>
   <p class="meta"><b>3 min</b> &middot; Left page, top &middot; alone</p>
   <ol class="steps">
     <li>Title both pages <strong>4.05 | Two Chairs</strong>.</li>
@@ -202,37 +212,34 @@
 </section>
 
 <section>
-  <h2><span class="num">I.</span> Two Chairs</h2>
+  <p class="eyeb">I &middot; Two Chairs</p>
+  <h2>The rounds, in four steps.</h2>
   <p class="meta"><b>about 8 min a round</b> &middot; partners, out loud &middot; Mr. Finn models round 1</p>
-  <svg class="chairs" viewBox="0 0 560 190" role="img" aria-labelledby="chT">
-    <title id="chT">Two chairs facing each other, labeled Voice A and Voice B, with a circle between them labeled the moment</title>
-    <g fill="none" stroke="#7A2E2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M70 40 v80 h70 v50 M70 120 v50 M70 120 h70"/>
-      <path d="M490 40 v80 h-70 v50 M490 120 v50 M490 120 h-70"/>
-    </g>
-    <circle cx="280" cy="95" r="52" fill="#F3ECDD" stroke="#B8975A" stroke-width="3" stroke-dasharray="6 6"/>
-    <text x="280" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#2A2724">the</text>
-    <text x="280" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#2A2724">moment</text>
-    <path d="M160 95 h50 M400 95 h-50" stroke="#B8975A" stroke-width="3" marker-end="url(#ar)"/>
-    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B8975A"/></marker></defs>
-    <text x="105" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#7A2E2A">Voice A</text>
-    <text x="455" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#7A2E2A">Voice B</text>
-  </svg>
+  <div class="road">
+    <figure class="shot">
+      <img src="img/4.05-two-chairs-road.jpg" alt="Two young people sit on folding chairs back to back in the middle of an empty forest road, each looking the opposite way.">
+    </figure>
+    <div>
+      <p class="frame"><strong>Talk:</strong> Same road, opposite directions. What can each one see that the other can't?</p>
+      <p class="fb">Image won't load? Two people on folding chairs, back to back, in the middle of an empty road, each facing a different way.</p>
+    </div>
+  </div>
   <div class="rules">
     <div><strong>A</strong> = the partner closer to the door.</div>
     <div>B picks a card number, <strong>1 to 6</strong>, without looking. Click it.</div>
     <div>A speaks first. Switch when Mr. Finn calls <strong>"switch."</strong></div>
   </div>
   <div class="steps4">
-    <div class="step"><div class="hd">1 &middot; Speak <span>60 sec each</span></div><p>"When ___ happened, I felt ___ because I wanted ___."</p></div>
-    <div class="step"><div class="hd">2 &middot; Mirror <span>30 sec each</span></div><p>Say back what you heard: "So for you, the moment meant ___."</p></div>
-    <div class="step"><div class="hd">3 &middot; Center <span>1 min together</span></div><p>Agree on one line: "The one thing we both cared about was ___."</p></div>
-    <div class="step"><div class="hd">4 &middot; Test <span>30 sec</span></div><p>One moment? Each person wants something? Both could be right? Three yeses = a poem.</p></div>
+    <div class="step"><div class="n">1</div><h3>Speak</h3><small>60 sec each</small><p>"When ___ happened, I felt ___ because I wanted ___."</p></div>
+    <div class="step"><div class="n">2</div><h3>Mirror</h3><small>30 sec each</small><p>"So for you, the moment meant ___."</p></div>
+    <div class="step"><div class="n">3</div><h3>Center</h3><small>1 min together</small><p>"The one thing we both cared about was ___."</p></div>
+    <div class="step"><div class="n">4</div><h3>Test</h3><small>30 sec</small><p>One moment? Each wants something? Both could be right? Three yeses = a poem.</p></div>
   </div>
 </section>
 
 <section>
-  <h2><span class="num">II.</span> Draw a Card</h2>
+  <p class="eyeb">II &middot; Draw a card</p>
+  <h2>What's your moment?</h2>
   <p class="meta">click one number &middot; no peeking at the others</p>
   <div class="cards">
     <details class="card"><summary>1<small>click to flip</small></summary><div class="body"><b>Missed curfew</b><u>Teen</u> worries: being treated like a kid. Wants: to be trusted.<br><u>Parent</u> worries: something happened. Wants: to know they're safe.</div></details>
@@ -245,9 +252,10 @@
 </section>
 
 <section>
-  <h2><span class="num">III.</span> T-Chart the Round</h2>
+  <p class="eyeb">III &middot; T-chart the round</p>
+  <h2>Get inside their heads.</h2>
   <p class="meta"><b>3 min</b> after each round &middot; Left page &middot; one chart per card</p>
-  <p>Get inside their heads. Copy this chart for your card. Here's mine for card 1.</p>
+  <p>Copy this chart for your card. Here's mine for card 1.</p>
   <div class="frame"><strong>Our scenario:</strong> missed curfew. Jess walks in two hours late, and her dad is waiting up on the couch.</div>
   <table class="tchart">
     <thead><tr><th></th><th>Jess (17)</th><th>Her dad</th></tr></thead>
@@ -259,11 +267,20 @@
     </tbody>
   </table>
   <p class="bank"><em>Tone words:</em> defensive &middot; guilty &middot; hopeful &middot; bitter &middot; protective &middot; numb &middot; proud</p>
+  <p class="eyeb" style="margin-top:22px">The last row, side by side</p>
+  <div class="ba">
+    <div class="a">"I was scared too."</div>
+    <div class="b" id="bb">"I was crying before you got home."</div>
+    <span class="lab" style="left:12px">Jess</span><span class="lab" style="right:12px">Her dad</span>
+    <input type="range" min="0" max="100" value="50" id="rng" aria-label="Slide between what Jess can't say and what her dad can't say">
+    <div class="bar" id="bar"></div>
+  </div>
   <div class="note"><strong>The last row is where the split lives.</strong> Write it to the other person, in "I" and "you." What each one can't say is what your poems get to say.</div>
 </section>
 
 <section>
-  <h2><span class="num">IV.</span> Write a Few Lines From Each Perspective</h2>
+  <p class="eyeb">IV &middot; Write</p>
+  <h2>A few lines from each side.</h2>
   <p class="meta"><b>10 min</b> &middot; Right page &middot; together</p>
   <ol class="steps">
     <li>With your partner, pick <strong>one</strong> moment: your card from the rounds, or one of your own.</li>
@@ -280,15 +297,25 @@
 </section>
 
 <section>
-  <h2>Success Looks Like</h2>
+  <p class="eyeb">Success looks like</p>
+  <h2>Before the bell.</h2>
   <ul class="check">
     <li>At least one T-chart from a round, all four rows filled, last row written to the other person</li>
     <li>Your shared moment named at the top of the right page</li>
     <li>3 or 4 lines per voice, written with your partner, both voices circling the same moment</li>
   </ul>
-  <p class="ideas"><em>Timing: Do Now 3 &middot; model 5 &middot; two rounds with charts 22 &middot; partner lines 10 &middot; about 6 for moving, about 9 of buffer (or a third round).</em></p>
+  <p class="bank" style="margin-top:12px"><em>Timing: Do Now 3 &middot; look 2 &middot; model 5 &middot; two rounds with charts 22 &middot; partner lines 10 &middot; about 6 for moving, about 7 of buffer (or a third round).</em></p>
 </section>
-<footer>&#10070; &#10070; &#10070;</footer>
+
 </main>
+<footer><svg viewBox="0 0 200 110" aria-hidden="true"><use href="#ch"/></svg></footer>
+
+<script>
+{
+const r=document.getElementById('rng'),b=document.getElementById('bb'),bar=document.getElementById('bar');
+const set=()=>{b.style.clipPath=`inset(0 0 0 ${r.value}%)`;bar.style.left=r.value+'%'};
+r.addEventListener('input',set);set();
+}
+</script>
 </body>
 </html>
