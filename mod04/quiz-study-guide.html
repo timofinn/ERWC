@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Study Guide | Migration Terms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF7EE;
+    --card: #FFFDF8;
+    --ink: #2A2724;
+    --muted: #6B6358;
+    --oxblood: #7A2E2A;
+    --gold: #B8975A;
+    --rule: #DCD2BF;
+    --wash: #F3ECDD;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 20px/1.6 "Source Serif 4", Georgia, serif;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 40px 24px 64px; }
+
+  /* Masthead */
+  header { text-align: center; border-bottom: 1px solid var(--rule); padding-bottom: 24px; margin-bottom: 8px; }
+  .kicker { font: 600 13px/1 "Source Serif 4", serif; letter-spacing: .18em; text-transform: uppercase; color: var(--oxblood); }
+  h1 { font: 600 44px/1.1 "EB Garamond", Georgia, serif; margin: 10px 0 6px; }
+  .ornament { color: var(--gold); letter-spacing: .5em; font-size: 14px; }
+
+  /* Sections */
+  section { padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: 0; }
+  h2 {
+    font: 600 30px/1.2 "EB Garamond", Georgia, serif;
+    margin: 0 0 4px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  h2 .num { color: var(--oxblood); font-style: italic; font-weight: 500; }
+  .meta { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  .meta b { color: var(--oxblood); font-weight: 600; }
+  h3 { font: 600 22px/1.3 "EB Garamond", Georgia, serif; margin: 24px 0 8px; }
+  p { margin: 0 0 12px; }
+  em { color: var(--muted); }
+
+  /* Purpose */
+  .purpose p { margin: 0 0 4px; }
+  .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pages div { background: var(--card); border: 1px solid var(--rule); padding: 12px 14px; font-size: 16px; }
+  .pages b { display: block; font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--oxblood); }
+
+  /* Fill-in lines */
+  .frame { background: var(--card); border-left: 3px solid var(--oxblood); padding: 14px 18px; margin: 12px 0; }
+  .blank { display: inline-block; min-width: 110px; border-bottom: 1px solid var(--ink); }
+
+  /* Quote / model */
+  blockquote {
+    margin: 16px 0; padding: 4px 0 4px 20px;
+    border-left: 1px solid var(--gold);
+    font-style: italic; color: var(--ink);
+  }
+  blockquote cite { display: block; font-style: normal; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--oxblood); margin-bottom: 6px; }
+  .ideas { font-size: 15px; color: var(--muted); }
+
+  /* STAR table */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 16px; }
+  th { text-align: left; font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--ink); }
+  td { padding: 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .star td:first-child { width: 34%; }
+  .letter { font: 600 32px/1 "EB Garamond", serif; color: var(--oxblood); margin-right: 2px; }
+
+  /* Model answer */
+  .compare { display: grid; gap: 12px; }
+  .bad, .good { background: var(--card); border: 1px solid var(--rule); padding: 14px 18px; }
+  .bad { opacity: .85; }
+  .tag { font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .good .tag { color: var(--oxblood); }
+  .good p { margin: 0 0 6px; }
+  .good b { color: var(--oxblood); font-family: "EB Garamond", serif; font-size: 20px; }
+
+  /* Steps */
+  ol.steps { padding-left: 22px; margin: 0 0 12px; }
+  ol.steps li { margin-bottom: 6px; padding-left: 4px; }
+  ol.steps li::marker { color: var(--oxblood); font-weight: 600; }
+  .note { background: var(--wash); padding: 12px 16px; font-size: 16px; margin: 12px 0; }
+
+  /* Question list */
+  .q { padding: 12px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 34px 1fr; gap: 6px; }
+  .q:last-child { border-bottom: 0; }
+  .q .n { font: 500 22px/1.2 "EB Garamond", serif; font-style: italic; color: var(--oxblood); }
+  .q strong { display: block; font-weight: 600; }
+  .q span { color: var(--muted); font-size: 16px; }
+  .group { font: 600 12px/1.4 "Source Serif 4", serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 18px 0 0; }
+  .closer { text-align: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 20px; color: var(--oxblood); margin-top: 18px; }
+
+  .draft td { height: 52px; }
+  .example { font-size: 15px; color: var(--muted); }
+
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { padding: 6px 0 6px 28px; position: relative; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: var(--oxblood); }
+
+  footer { text-align: center; color: var(--gold); letter-spacing: .5em; padding-top: 12px; }
+
+  .sort td { width: 33%; }
+  .push { color: #A33A2C; } .pull { color: #4E3A8E; } .stay { color: #2E6B47; }
+  .draw { display: flex; gap: 14px; align-items: flex-start; }
+  .draw .ic { flex: none; font: 600 30px/1 "EB Garamond", Georgia, serif; color: var(--gold); }
+
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    .page { padding: 28px 16px 48px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 25px; }
+    .pages { grid-template-columns: 1fr; }
+    .draft { font-size: 14px; }
+  }
+
+  .target { text-align:center; font: italic 500 26px/1.35 "EB Garamond", Georgia, serif; color: var(--oxblood); background: var(--wash); padding: 16px 20px; margin: 16px 0 4px; }
+  .chairs { display:block; width:100%; max-width:560px; height:auto; margin: 8px auto 4px; }
+  .steps4 { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; margin: 14px 0; }
+  .step { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--gold); padding: 12px 16px; }
+  .step .hd { font: 600 14px/1.4 "Source Serif 4", serif; letter-spacing:.14em; text-transform:uppercase; color: var(--oxblood); }
+  .step .hd span { float:right; color: var(--muted); letter-spacing:.06em; }
+  .step p { margin: 6px 0 0; }
+  .rules { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; font-size:17px; }
+  .rules div { background: var(--wash); padding: 10px 12px; }
+  .cards { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px; }
+  details.card { background: var(--card); border: 1px solid var(--rule); min-height: 120px; }
+  details.card summary { list-style:none; cursor:pointer; text-align:center; padding: 22px 8px; font: 600 54px/1 "EB Garamond", Georgia, serif; color: var(--gold); }
+  details.card summary::-webkit-details-marker { display:none; }
+  details.card summary small { display:block; font: 500 13px/1.6 "Source Serif 4", serif; letter-spacing:.14em; text-transform:uppercase; color: var(--muted); }
+  details.card[open] summary { font-size: 22px; padding: 10px 8px 0; color: var(--oxblood); }
+  details.card[open] summary small { display:none; }
+  .card .body { padding: 4px 14px 14px; font-size: 17px; }
+  .card .body b { display:block; font: 600 21px/1.3 "EB Garamond", Georgia, serif; color: var(--ink); margin-bottom: 4px; }
+  .tchart { border-collapse: collapse; font-size: 18px; margin: 14px 0 18px; }
+  .tchart th { text-align:center; font: 600 26px/1.2 "EB Garamond", Georgia, serif; letter-spacing:0; text-transform:none; color: var(--ink); border-bottom: 5px solid var(--oxblood); padding: 10px; }
+  .tchart th:first-child { border-bottom-color: transparent; width: 24%; }
+  .tchart td { padding: 14px 16px; border-bottom: 1px dashed var(--rule); }
+  .tchart td:nth-child(2) { border-right: 5px solid var(--oxblood); }
+  .tchart td:first-child { font: 600 13px/1.4 "Source Serif 4", serif; letter-spacing:.12em; text-transform:uppercase; color: var(--oxblood); text-align:right; }
+  .tchart tr.cant td:not(:first-child) { background: var(--wash); font-style: italic; }
+  .bank { font-size: 17px; color: var(--muted); }
+  @media (max-width: 640px) { .steps4, .rules, .cards { grid-template-columns: 1fr; } .target { font-size: 22px; } }
+
+
+  .guide td:first-child { width: 20%; font: 600 21px/1.3 "EB Garamond", Georgia, serif; color: var(--oxblood); }
+  .guide td:nth-child(2) { width: 36%; }
+  .guide td:last-child { color: var(--muted); font-size: 15px; }
+  .trick { font-size: 14px; color: var(--muted); font-style: italic; display:block; }
+  @media (max-width: 560px) { .guide { font-size: 14px; } .guide td { padding: 8px 6px; } .guide td:first-child { font-size: 17px; } }
+
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="kicker">4.00 &middot; On Leaving | On Staying Behind</div>
+  <h1>Quiz Study Guide</h1>
+  <div class="ornament">&#10070; &#10070; &#10070;</div>
+</header>
+
+<section class="purpose">
+  <h2>Thursday, December 10</h2>
+  <p>Notebook check, plus a 20-point quiz on these 12 terms.</p>
+  <p>12 multiple choice (1 point each), then 2 short answers (4 points each).</p>
+  <p>Knowing the definition isn&rsquo;t enough. You&rsquo;ll spot each term in a new example.</p>
+  <p>Quick drill tonight: cover the middle column and say each one out loud.</p>
+</section>
+
+<section>
+  <h2><span class="num">I.</span> Who Moves</h2>
+  <p class="meta">From 4.01</p>
+  <table class="guide">
+<tr><th>Term</th><th>What it means</th><th>Example</th></tr>
+<tr><td>Emigrate</td><td>To leave your country to live somewhere else.<span class="trick">E for exit.</span></td><td>The daughter emigrates from Mexico when she heads north.</td></tr>
+<tr><td>Immigrate</td><td>To move into a new country to live.<span class="trick">I for in.</span></td><td>If she makes it across, she has immigrated to the US.</td></tr>
+<tr><td>Migrant</td><td>Someone who moves, usually for work or a better life.</td><td>A man rides La Bestia north to find work and send money home.</td></tr>
+<tr><td>Refugee</td><td>Someone forced to flee by war, violence or disaster.</td><td>A family runs from a war zone with one bag each and no plan to come back.</td></tr>
+</table>
+</section>
+
+<section>
+  <h2><span class="num">II.</span> Why They Move</h2>
+  <p class="meta">From 4.01</p>
+  <table class="guide">
+<tr><th>Term</th><th>What it means</th><th>Example</th></tr>
+<tr><td>Push factors</td><td>What drives people out of a place.</td><td>Poverty, gang violence, no jobs.</td></tr>
+<tr><td>Pull factors</td><td>What draws people toward a new place.</td><td>Mr. Finn and California: the mountains, and the ideas he was hooked on.</td></tr>
+<tr><td>Exigence</td><td>The pressure that makes a decision urgent.<span class="trick">Why now? Why can&rsquo;t it wait?</span></td><td>Mr. Finn was running out of time to figure out how he&rsquo;d earn a living.</td></tr>
+<tr><td>Remittance</td><td>Money a migrant sends back home to family.</td><td>A dad working construction in Texas sends $300 a month to his kids in Honduras.</td></tr>
+</table>
+</section>
+
+<section>
+  <h2><span class="num">III.</span> How the Poems Work</h2>
+  <p class="meta">From 4.02 and 4.04</p>
+  <table class="guide">
+<tr><th>Term</th><th>What it means</th><th>Example</th></tr>
+<tr><td>Couplet</td><td>Two lines that go together.</td><td>Garcia writes both poems in couplets. We read them two lines at a time.</td></tr>
+<tr><td>Point of view</td><td>Who tells it (first person: <i>I</i>; third person: <i>she, he, they</i>), and how their position shapes what they notice and care about.</td><td>The daughter talks about speed and training. The mother talks about waiting. Same trip, different seat.</td></tr>
+<tr><td>Echo</td><td>Where both voices say the same thing.</td><td>Both women bring up the cousins&rsquo; advice.</td></tr>
+<tr><td>Split</td><td>Same moment, different response.</td><td>The daughter is thinking about how fast she can run. The mother is thinking about waiting and hoping.</td></tr>
+</table>
+</section>
+
+<section>
+  <h2><span class="num">IV.</span> The Two Short Answers</h2>
+  <ol class="steps">
+    <li>Read one line from each poem. Say <strong>echo or split</strong>, then how each woman&rsquo;s <strong>point of view</strong> shapes her line.</li>
+    <li>Pick someone who left. Name a <strong>push factor</strong>, a <strong>pull factor</strong>, and the <strong>exigence</strong>.</li>
+  </ol>
+  <div class="note">Notebook check, same day: every page from 4.01 to today, both sides, titled.</div>
+</section>
+
+<footer>&#10070; &#10070; &#10070;</footer>
+</div>
+</body>
+</html>
