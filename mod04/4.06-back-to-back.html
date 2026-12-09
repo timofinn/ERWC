@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.06 | Back to Back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field guide for feelings: calm, plain, a little dry
+   IDEA: two chairs, one moment; the page slides between two sides
+   PICTURE: the before/after slider, flanked by two paintings of empty chairs
+   COLOUR and TYPE: forest #1e322f, cream #f3eee3, terracotta #b5574a; Instrument Serif over Albert Sans
+   LAYOUT: one column, big serif section heads with small terracotta eyebrows, cards in grids */
+:root{--forest:#1e322f;--cream:#f3eee3;--card:#fffcf5;--clay:#b5574a;--moss:#5c6b66;--line:#1e322f26;--wash:#e7e0d0;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--forest);font:19px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0}
+.eyeb{color:var(--clay);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px}
+h2{font-size:clamp(36px,6vw,52px);line-height:1;margin-bottom:10px}
+h2 i{color:var(--clay)}
+.meta{font-size:14px;color:var(--moss);margin:0 0 16px}
+.meta b{color:var(--forest)}
+section{padding:44px 0 0}
+p{margin:0 0 12px}
+.fb{font-size:14px;color:var(--moss);margin:8px 0 0}
+.ph{display:grid;place-items:center;text-align:center;padding:16px;border-radius:16px;background:var(--wash);border:1px dashed #1e322f55;font-size:15px;color:var(--moss)}
+.ph b{display:block;color:var(--forest);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+/* hero */
+.hero{background:linear-gradient(180deg,rgba(30,50,47,.35),rgba(30,50,47,.82)),radial-gradient(circle at 30% 35%,#6f8a63,#2c4a3f 60%,#1e322f);color:var(--cream);text-align:center;padding:52px 20px 40px}
+.emb{width:84px;margin:0 auto 10px;display:block}
+.hero .k{font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-size:clamp(52px,10vw,96px);line-height:.95;margin:8px 0 12px}
+.hero p{max-width:560px;margin:0 auto}
+.hero .phl{font-size:13px;opacity:.75;margin-top:18px}
+
+/* purpose */
+.target{font:italic 400 clamp(26px,4vw,34px)/1.2 "Instrument Serif",serif;background:var(--forest);color:var(--cream);border-radius:16px;padding:20px 24px;margin:16px 0 14px;text-align:center}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pages div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:16px}
+.pages b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+
+/* paintings */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.two .ph{aspect-ratio:4/5}
+
+/* slider */
+.ba{position:relative;aspect-ratio:16/8;border-radius:16px;overflow:hidden;margin-top:14px;user-select:none;touch-action:pan-y}
+.ba .a,.ba .b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px 56px;font:italic 400 clamp(22px,3.6vw,32px)/1.2 "Instrument Serif",serif}
+.ba .a{background:#cfd9c4;padding-right:calc(50% + 28px)}.ba .b{background:var(--forest);color:var(--cream);clip-path:inset(0 0 0 50%);padding-left:calc(50% + 28px)}
+.ba .lab{position:absolute;top:12px;font:700 12px "Albert Sans";letter-spacing:.1em;text-transform:uppercase;background:var(--cream);color:var(--forest);padding:4px 12px;border-radius:999px;z-index:2}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--cream);z-index:2;pointer-events:none}
+.ba .bar::after{content:"\2194";position:absolute;top:50%;left:-22px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--cream);color:var(--forest);display:grid;place-items:center;font-size:20px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.ba input:focus-visible+.bar::after{outline:3px solid var(--clay)}
+
+/* photo */
+.shot{margin:14px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:16px}
+.shot figcaption{font-size:13px;color:var(--moss);margin-top:6px}
+
+.road{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;margin-bottom:16px}
+.road .shot{margin:0}
+
+/* steps & frames */
+ol.steps{padding-left:24px;margin:0 0 12px}
+ol.steps li{margin-bottom:6px}
+ol.steps li::marker{color:var(--clay);font-weight:700}
+.frame{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--clay);border-radius:10px;padding:12px 16px;margin:12px 0}
+.blank{display:inline-block;min-width:110px;border-bottom:1.5px solid var(--forest)}
+.note{background:var(--wash);border-radius:12px;padding:12px 16px;font-size:16px;margin:12px 0}
+.bank{font-size:16px;color:var(--moss)}
+
+/* round */
+.chairs{display:block;width:100%;max-width:520px;height:auto;margin:6px auto}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:16px}
+.rules div{background:var(--wash);border-radius:12px;padding:10px 12px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.step{border-top:1px solid var(--line);padding-top:10px}
+.step .n{font:400 40px/1 "Instrument Serif",serif;color:var(--clay)}
+.step h3{font-size:26px;line-height:1.1}
+.step small{display:block;color:var(--moss);font-size:13px;margin-bottom:6px}
+.step p{font-size:16px;margin:0}
+.media{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:6px}
+.media .ph{aspect-ratio:16/9}
+.aud{display:flex;align-items:center;gap:12px;background:var(--forest);color:var(--cream);border-radius:999px;padding:8px 18px 8px 8px;align-self:center;font-size:15px}
+.aud span:first-child{flex:none;width:44px;height:44px;border-radius:50%;background:var(--clay);display:grid;place-items:center}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.card summary{list-style:none;cursor:pointer;min-height:120px;display:grid;place-items:center;align-content:center;background:linear-gradient(135deg,#9db08f,#4e6b5c);color:var(--cream);font:400 60px/1 "Instrument Serif",serif}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary small{font:700 12px "Albert Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-top:6px}
+details.card[open] summary{min-height:0;padding:10px;font-size:26px}
+details.card[open] summary small{display:none}
+.card .body{padding:12px 16px 16px;font-size:16px}
+.card .body b{display:block;font:400 26px/1.1 "Instrument Serif",serif;margin-bottom:6px}
+
+/* t-chart */
+.tchart{width:100%;border-collapse:collapse;font-size:17px;margin:14px 0 16px;background:var(--card);border-radius:16px;overflow:hidden}
+.tchart th{font:400 26px/1.1 "Instrument Serif",serif;padding:14px 12px;border-bottom:3px solid var(--forest);text-align:center}
+.tchart th:first-child{width:24%}
+.tchart td{padding:12px 14px;border-bottom:1px dashed var(--line);vertical-align:top}
+.tchart td:nth-child(2){border-right:3px solid var(--forest)}
+.tchart td:first-child{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);text-align:right}
+.tchart tr.cant td:not(:first-child){background:var(--wash);font-style:italic}
+
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li::before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border:2px solid var(--clay);border-radius:5px}
+footer{text-align:center;padding:40px 0 50px;color:var(--moss)}
+footer svg{width:44px}
+
+summary:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+@media(max-width:680px){
+  body{font-size:17px}
+  .pages,.two,.media,.rules,.cards,.road{grid-template-columns:1fr}
+  .road .shot img{max-width:360px;margin:0 auto}
+  .steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ba{aspect-ratio:4/3}
+  .tchart{font-size:15px}.tchart th{font-size:20px}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:14px}
+  .hero{background:#fff;color:#000;padding:10px 0;border-bottom:2px solid #000}
+  .target{background:#fff;color:#000;border:2px solid #000}
+  .ba input,.ba .bar,.aud,.media,.two,.fb,.phl{display:none}
+  .shot img{max-width:60%;filter:grayscale(1)}
+  .ba{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ba .a,.ba .b{position:static;clip-path:none;background:#fff;color:#000;border:1px solid #000;padding:12px}
+  .ba .lab{position:static}
+  details.card summary{background:#fff;color:#000;min-height:0;font-size:24px}
+  section{break-inside:avoid-page;padding-top:18px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ch" viewBox="0 0 200 110"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path d="M30 20v80M30 60h40v40M70 60V35"/><path d="M30 60l-6 40"/>
+    <path d="M170 20v80M170 60h-40v40M130 60V35"/><path d="M170 60l6 40"/>
+    <path d="M100 10v90" stroke-dasharray="4 7" opacity=".5"/></g></symbol>
+</svg>
+
+<header class="hero">
+  <svg class="emb" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="60" rx="46" ry="56" fill="none" stroke="currentColor" stroke-width="2"/><svg x="10" y="35" width="80" height="50" viewBox="0 0 200 110"><use href="#ch"/></svg></svg>
+  <div class="k">4.00 &middot; On Leaving | On Staying Behind</div>
+  <h1>4.06 | Back to Back</h1>
+  <p>Yesterday you charted two people. Today you become one of them.</p>
+</header>
+
+<main class="wrap">
+
+<section>
+  <p class="eyeb">Purpose</p>
+  <h2>Give your character a voice.</h2>
+  <p class="target">Two people orbit the same emotional center<br>from different points of view.</p>
+  <p>The skill: <strong>speak as one person, in "I," with details only they would know.</strong></p>
+  <div class="pages">
+    <div><b>Left page</b>Do Now, locked details, caught lines</div>
+    <div><b>Right page</b>6 to 8 lines in your character's voice</div>
+  </div>
+</section>
+
+<section>
+  <p class="eyeb">0 &middot; Do Now</p>
+  <h2>Star the truest line.</h2>
+  <p class="meta"><b>3 min</b> &middot; Left page, top &middot; alone</p>
+  <ol class="steps">
+    <li>Title both pages <strong>4.06 | Back to Back</strong>.</li>
+    <li>Open yesterday's T-chart with your partner's scenario.</li>
+    <li><strong>Star the truest line in each column.</strong> The one that would sting if the other person heard it.</li>
+  </ol>
+</section>
+
+<section>
+  <p class="eyeb">I &middot; Watch me</p>
+  <h2>From chart to line.</h2>
+  <p class="meta"><b>5 min</b> &middot; listen, then copy one pair</p>
+  <p>A chart row is a fact. A line is that fact with a body in it: a place, a time, something your hands did.</p>
+  <table class="tchart">
+    <thead><tr><th></th><th>The chart says</th><th>The line says</th></tr></thead>
+    <tbody>
+      <tr><td>Dad fears</td><td>something happened to her</td><td>I counted every set of headlights that wasn't hers.</td></tr>
+      <tr><td>Jess desires</td><td>for her dad to trust her judgment</td><td>I'm the one who drove Maya home when she couldn't stand up.</td></tr>
+      <tr><td>Jess can't say</td><td>"I was scared too."</td><td>My hands were still shaking when I put the key in the door.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <p class="eyeb">II &middot; One line together</p>
+  <h2>Show it, don't say it.</h2>
+  <p class="meta"><b>3 min</b> &middot; everyone writes, then a few read out loud</p>
+  <div class="frame"><strong>The dad can't say:</strong> "I was crying before you got home."<br>Write one line in his voice that <em>shows</em> it without saying it.</div>
+  <p class="bank"><em>Start with:</em> When ___, I ___. &middot; I ___ so you wouldn't see ___. &middot; By the time you ___, I had already ___.</p>
+</section>
+
+<section>
+  <p class="eyeb">III &middot; Get into character</p>
+  <h2>Build the person first.</h2>
+  <p>Actors never walk on stage as "a sad guy." They know what he ate for breakfast. Before you speak, nail down the scene with your partner.</p>
+  <h3 style="font-size:28px;margin-top:16px">1 &middot; Lock the details <span class="meta" style="font-family:inherit">3 min &middot; left page &middot; nobody speaks in character yet</span></h3>
+  <ol class="steps">
+    <li><strong>When</strong> did it happen? Last night, or six months ago?</li>
+    <li><strong>Who else is in the picture</strong> now? A new girlfriend, a stepdad, a coach?</li>
+    <li><strong>Where</strong> is each of you right now?</li>
+    <li><strong>What just happened</strong> right before this moment?</li>
+    <li>What does your character <strong>want from the other</strong>, right now?</li>
+    <li>What would they <strong>never say out loud</strong>?</li>
+  </ol>
+  <div class="frame"><strong>Model (best friend dates your ex):</strong> The breakup was six months ago. They've been together three weeks. I found out from her Instagram story, not from her. She's been "busy" every weekend since. I still have his hoodie.</div>
+  <div class="note"><strong>Disagree on a detail?</strong> Whoever plays that character decides. Move on.</div>
+</section>
+
+<section>
+  <p class="eyeb">IV &middot; Back to back</p>
+  <h2>Two rounds.</h2>
+  <p class="meta"><b>about 10 min</b> &middot; chairs back to back &middot; partners</p>
+  <figure class="shot">
+    <img src="img/4.05-milov-love.jpg" alt="A metal-frame sculpture of two adults sitting back to back in the desert, heads down. Inside each wire body, a small child reaches through toward the other.">
+    <figcaption>Alexander Milov, <i>Love</i>, 2015</figcaption>
+  </figure>
+  <div class="rules">
+    <div><strong>Voice</strong> speaks as the character for 45 seconds. "I," never "my character."</div>
+    <div><strong>Catcher</strong> writes down the best line, word for word, on the left page.</div>
+    <div><strong>30 seconds of silence first.</strong> Sit the way your character sits.</div>
+  </div>
+  <ol class="steps">
+    <li><strong>Round 1.</strong> A speaks first, starting with "What I'd never say to you is..." B catches. Then B answers in character. A catches.</li>
+    <li><strong>Round 2.</strong> Answer what you just heard. Pick a new stem and go one layer deeper.</li>
+  </ol>
+  <h3 style="font-size:28px;margin-top:16px">Stems <span class="meta" style="font-family:inherit">pick one, finish it out loud</span></h3>
+  <div class="rules" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div>"What I'd never say to you is..."</div>
+    <div>"You think I ___, but really ___."</div>
+    <div>"The night ___, I ___."</div>
+    <div>"I keep thinking about ___."</div>
+    <div>"If you turned around right now, I'd ___."</div>
+    <div>"The thing you don't know is ___."</div>
+  </div>
+  <div class="note"><strong>Get specific.</strong> Not "I was sad." Say what your hands did, what you stared at, what you almost said.</div>
+  <div class="note"><strong>Stuck?</strong> Say a name, a place, or a time. Or repeat your partner's last words and answer them. Silence is fine. Quitting isn't.</div>
+</section>
+
+<section>
+  <p class="eyeb">V &middot; Write</p>
+  <h2>6 to 8 lines in your voice.</h2>
+  <p class="meta"><b>10 min</b> &middot; Right page &middot; quiet</p>
+  <ol class="steps">
+    <li>Name your character and your shared moment at the top.</li>
+    <li>Start with the line your Catcher caught. It's already yours.</li>
+    <li>Write <strong>6 to 8 lines</strong> in "I," to the other person. At least one line holds a detail you locked in Part III.</li>
+  </ol>
+</section>
+
+<section>
+  <p class="eyeb">You make sense</p>
+  <h2>Before you pack up.</h2>
+  <p class="meta"><b>3 min</b> &middot; Right page, bottom &middot; alone</p>
+  <div class="frame">Name one real situation coming up (a fight, an apology, an interview) where building the other person's side first would change what you say.</div>
+</section>
+
+<section>
+  <p class="eyeb">Success looks like</p>
+  <h2>Before the bell.</h2>
+  <ul class="check">
+    <li>Six locked details on your left page</li>
+    <li>At least two caught lines, word for word</li>
+    <li>6 to 8 lines in one voice, in "I," with at least one locked detail in them</li>
+  </ul>
+  <div class="note"><strong>Tomorrow, Thu 12/10:</strong> quiz and notebook check. Bring your notebook with 4.01 through 4.06 done.</div>
+  <p class="bank" style="margin-top:12px"><em>Timing: Do Now 3 &middot; watch me 5 &middot; one line together 3 &middot; lock details 3 &middot; two rounds 10 &middot; write 10 &middot; exit 3 &middot; about 3 for moving chairs, about 5 of buffer.</em></p>
+</section>
+
+</main>
+<footer><svg viewBox="0 0 200 110" aria-hidden="true"><use href="#ch"/></svg></footer>
+</body>
+</html>
