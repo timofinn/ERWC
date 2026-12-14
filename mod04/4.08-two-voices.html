@@ -136,6 +136,14 @@ summary:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-
   details.card summary{background:#fff;color:#000;min-height:0;font-size:24px}
   section{break-inside:avoid-page;padding-top:18px}
 }
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0}
+details.acc summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::before{content:"+ ";color:var(--clay)}
+details.acc[open] summary::before{content:"- "}
+details.acc .in{padding:0 16px 14px}
+details.acc .tchart{margin:0}
+@media print{details.acc .in{display:block}}
 </style>
 </head>
 <body>
@@ -175,8 +183,9 @@ summary:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-
 </section>
 
 <section>
-  <p class="eyeb">The rows</p>
-  <h2>One line per box.</h2>
+  <p class="eyeb">Need more?</p>
+  <h2>Open what helps.</h2>
+  <details class="acc"><summary>What goes in each row</summary><div class="in">
   <p>Their voice starts with &ldquo;I&rdquo; too.</p>
   <table class="tchart">
     <thead><tr><th></th><th>My voice</th><th>Their voice</th></tr></thead>
@@ -188,9 +197,11 @@ summary:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-
       <tr class="cant"><td>Never said out loud</td><td colspan="2">The thing I keep swallowing.</td></tr>
       <tr><td>Last line</td><td colspan="2">An action, not a feeling.</td></tr>
     </tbody>
-  </table>
-  <div class="note"><strong>Notice:</strong> neither one is the villain. Each has a real reason, and each is hiding something.</div>
-  <div class="note"><strong>Stuck?</strong> Copy your Flip line from 4.07 and keep going.</div>
+  </table></div></details>
+  <details class="acc"><summary>Is their side fair?</summary><div class="in">
+  <p>Neither one is the villain. Each has a real reason, and each is hiding something. Read their column out loud in your head. If they&rsquo;d roll their eyes, give them a better reason.</p></div></details>
+  <details class="acc"><summary>Stuck?</summary><div class="in">
+  <p>Copy your Flip line from 4.07 and keep going. No 4.07 page? Start at <em>I&rsquo;ve noticed</em>: one thing about them you&rsquo;ve never said out loud.</p></div></details>
 </section>
 
 <section>
