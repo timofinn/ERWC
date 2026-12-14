@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.08 | Two Voices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field guide for feelings: calm, plain, a little dry
+   IDEA: two voices, everything unsaid, one row at a time
+   PICTURE: the before/after slider, flanked by two paintings of empty chairs
+   COLOUR and TYPE: forest #1e322f, cream #f3eee3, terracotta #b5574a; Instrument Serif over Albert Sans
+   LAYOUT: one column, big serif section heads with small terracotta eyebrows, cards in grids */
+:root{--forest:#1e322f;--cream:#f3eee3;--card:#fffcf5;--clay:#b5574a;--moss:#5c6b66;--line:#1e322f26;--wash:#e7e0d0;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--forest);font:19px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0}
+.eyeb{color:var(--clay);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px}
+h2{font-size:clamp(36px,6vw,52px);line-height:1;margin-bottom:10px}
+h2 i{color:var(--clay)}
+.meta{font-size:14px;color:var(--moss);margin:0 0 16px}
+.meta b{color:var(--forest)}
+section{padding:44px 0 0}
+p{margin:0 0 12px}
+.fb{font-size:14px;color:var(--moss);margin:8px 0 0}
+.ph{display:grid;place-items:center;text-align:center;padding:16px;border-radius:16px;background:var(--wash);border:1px dashed #1e322f55;font-size:15px;color:var(--moss)}
+.ph b{display:block;color:var(--forest);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+/* hero */
+.hero{background:linear-gradient(180deg,rgba(30,50,47,.35),rgba(30,50,47,.82)),radial-gradient(circle at 30% 35%,#6f8a63,#2c4a3f 60%,#1e322f);color:var(--cream);text-align:center;padding:52px 20px 40px}
+.emb{width:84px;margin:0 auto 10px;display:block}
+.hero .k{font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-size:clamp(52px,10vw,96px);line-height:.95;margin:8px 0 12px}
+.hero p{max-width:560px;margin:0 auto}
+.hero .phl{font-size:13px;opacity:.75;margin-top:18px}
+
+/* purpose */
+.target{font:italic 400 clamp(26px,4vw,34px)/1.2 "Instrument Serif",serif;background:var(--forest);color:var(--cream);border-radius:16px;padding:20px 24px;margin:16px 0 14px;text-align:center}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pages div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:16px}
+.pages b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+
+/* paintings */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.two .ph{aspect-ratio:4/5}
+
+/* slider */
+.ba{position:relative;aspect-ratio:16/8;border-radius:16px;overflow:hidden;margin-top:14px;user-select:none;touch-action:pan-y}
+.ba .a,.ba .b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px 56px;font:italic 400 clamp(22px,3.6vw,32px)/1.2 "Instrument Serif",serif}
+.ba .a{background:#cfd9c4;padding-right:calc(50% + 28px)}.ba .b{background:var(--forest);color:var(--cream);clip-path:inset(0 0 0 50%);padding-left:calc(50% + 28px)}
+.ba .lab{position:absolute;top:12px;font:700 12px "Albert Sans";letter-spacing:.1em;text-transform:uppercase;background:var(--cream);color:var(--forest);padding:4px 12px;border-radius:999px;z-index:2}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--cream);z-index:2;pointer-events:none}
+.ba .bar::after{content:"\2194";position:absolute;top:50%;left:-22px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--cream);color:var(--forest);display:grid;place-items:center;font-size:20px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.ba input:focus-visible+.bar::after{outline:3px solid var(--clay)}
+
+/* photo */
+.shot{margin:14px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:16px}
+.shot figcaption{font-size:13px;color:var(--moss);margin-top:6px}
+
+.road{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;margin-bottom:16px}
+.road .shot{margin:0}
+
+/* steps & frames */
+ol.steps{padding-left:24px;margin:0 0 12px}
+ol.steps li{margin-bottom:6px}
+ol.steps li::marker{color:var(--clay);font-weight:700}
+.frame{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--clay);border-radius:10px;padding:12px 16px;margin:12px 0}
+.blank{display:inline-block;min-width:110px;border-bottom:1.5px solid var(--forest)}
+.note{background:var(--wash);border-radius:12px;padding:12px 16px;font-size:16px;margin:12px 0}
+.bank{font-size:16px;color:var(--moss)}
+
+/* round */
+.chairs{display:block;width:100%;max-width:520px;height:auto;margin:6px auto}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:16px}
+.rules div{background:var(--wash);border-radius:12px;padding:10px 12px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.step{border-top:1px solid var(--line);padding-top:10px}
+.step .n{font:400 40px/1 "Instrument Serif",serif;color:var(--clay)}
+.step h3{font-size:26px;line-height:1.1}
+.step small{display:block;color:var(--moss);font-size:13px;margin-bottom:6px}
+.step p{font-size:16px;margin:0}
+.media{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:6px}
+.media .ph{aspect-ratio:16/9}
+.aud{display:flex;align-items:center;gap:12px;background:var(--forest);color:var(--cream);border-radius:999px;padding:8px 18px 8px 8px;align-self:center;font-size:15px}
+.aud span:first-child{flex:none;width:44px;height:44px;border-radius:50%;background:var(--clay);display:grid;place-items:center}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details.card summary{list-style:none;cursor:pointer;min-height:120px;display:grid;place-items:center;align-content:center;background:linear-gradient(135deg,#9db08f,#4e6b5c);color:var(--cream);font:400 60px/1 "Instrument Serif",serif}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary small{font:700 12px "Albert Sans";letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-top:6px}
+details.card[open] summary{min-height:0;padding:10px;font-size:26px}
+details.card[open] summary small{display:none}
+.card .body{padding:12px 16px 16px;font-size:16px}
+.card .body b{display:block;font:400 26px/1.1 "Instrument Serif",serif;margin-bottom:6px}
+
+/* t-chart */
+.tchart{width:100%;border-collapse:collapse;font-size:17px;margin:14px 0 16px;background:var(--card);border-radius:16px;overflow:hidden}
+.tchart th{font:400 26px/1.1 "Instrument Serif",serif;padding:14px 12px;border-bottom:3px solid var(--forest);text-align:center}
+.tchart th:first-child{width:24%}
+.tchart td{padding:12px 14px;border-bottom:1px dashed var(--line);vertical-align:top}
+.tchart td:nth-child(2){border-right:3px solid var(--forest)}
+.tchart td:first-child{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);text-align:right}
+.tchart tr.cant td:not(:first-child){background:var(--wash);font-style:italic}
+
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li::before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border:2px solid var(--clay);border-radius:5px}
+footer{text-align:center;padding:40px 0 50px;color:var(--moss)}
+footer svg{width:44px}
+
+summary:focus-visible,input:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+@media(max-width:680px){
+  body{font-size:17px}
+  .pages,.two,.media,.rules,.cards,.road{grid-template-columns:1fr}
+  .road .shot img{max-width:360px;margin:0 auto}
+  .steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ba{aspect-ratio:4/3}
+  .tchart{font-size:15px}.tchart th{font-size:20px}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:14px}
+  .hero{background:#fff;color:#000;padding:10px 0;border-bottom:2px solid #000}
+  .target{background:#fff;color:#000;border:2px solid #000}
+  .ba input,.ba .bar,.aud,.media,.two,.fb,.phl{display:none}
+  .shot img{max-width:60%;filter:grayscale(1)}
+  .ba{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ba .a,.ba .b{position:static;clip-path:none;background:#fff;color:#000;border:1px solid #000;padding:12px}
+  .ba .lab{position:static}
+  details.card summary{background:#fff;color:#000;min-height:0;font-size:24px}
+  section{break-inside:avoid-page;padding-top:18px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ch" viewBox="0 0 200 110"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path d="M30 20v80M30 60h40v40M70 60V35"/><path d="M30 60l-6 40"/>
+    <path d="M170 20v80M170 60h-40v40M130 60V35"/><path d="M170 60l6 40"/>
+    <path d="M100 10v90" stroke-dasharray="4 7" opacity=".5"/></g></symbol>
+</svg>
+
+<header class="hero">
+  <svg class="emb" viewBox="0 0 100 120" aria-hidden="true"><ellipse cx="50" cy="60" rx="46" ry="56" fill="none" stroke="currentColor" stroke-width="2"/><svg x="10" y="35" width="80" height="50" viewBox="0 0 200 110"><use href="#ch"/></svg></svg>
+  <div class="k">4.00 &middot; On Leaving | On Staying Behind</div>
+  <h1>4.08 | Two Voices</h1>
+  <p>Last time you picked your person. Today you write everything you&rsquo;ve never said to them, then everything they&rsquo;ve never said to you.</p>
+</header>
+
+<main class="wrap">
+
+<section>
+  <p class="eyeb">Checkpoint 4.08 &middot; 5 points</p>
+  <h2>Get it all out.</h2>
+  <p>On paper in your packet. I stamp it at your desk. Absent? Grab the 4.08 sheet from the basket.</p>
+  <p class="target">Two people orbit the same emotional center<br>from different points of view.</p>
+  <p>The skill: <strong>say the unsaid, in both voices, with details you can see.</strong> Rough lines are fine. Today is about getting it out, not the polish.</p>
+</section>
+
+<section>
+  <p class="eyeb">Do it</p>
+  <h2>Three steps.</h2>
+  <ol class="steps">
+    <li>Read Mr. Finnigan and his housemate on the front of your sheet. Two people, a lot unsaid.</li>
+    <li>On the back, pull from your 4.07 page. One line per box, both voices. <strong>Missed 4.07?</strong> Pick your person, then start at <em>I&rsquo;ve noticed</em>.</li>
+    <li>Their side gets a fair reason. If they&rsquo;d read it and nod, you nailed it.</li>
+  </ol>
+</section>
+
+<section>
+  <p class="eyeb">The rows</p>
+  <h2>One line per box.</h2>
+  <p>Their voice starts with &ldquo;I&rdquo; too.</p>
+  <table class="tchart">
+    <thead><tr><th></th><th>My voice</th><th>Their voice</th></tr></thead>
+    <tbody>
+      <tr><td>Real detail</td><td colspan="2">A place, a thing, words someone said.</td></tr>
+      <tr><td>I&rsquo;ve noticed</td><td colspan="2">Something I&rsquo;ve never mentioned.</td></tr>
+      <tr><td>I want</td><td colspan="2">What I&rsquo;m after.</td></tr>
+      <tr><td>I&rsquo;m scared</td><td colspan="2">What could go wrong.</td></tr>
+      <tr class="cant"><td>Never said out loud</td><td colspan="2">The thing I keep swallowing.</td></tr>
+      <tr><td>Last line</td><td colspan="2">An action, not a feeling.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Notice:</strong> neither one is the villain. Each has a real reason, and each is hiding something.</div>
+  <div class="note"><strong>Stuck?</strong> Copy your Flip line from 4.07 and keep going.</div>
+</section>
+
+<section>
+  <p class="eyeb">Success looks like</p>
+  <h2>Before the bell.</h2>
+  <ul class="check">
+    <li>A line in every box, both voices</li>
+    <li>Their side has a reason they&rsquo;d nod at</li>
+    <li>Both last lines are actions, not feelings</li>
+  </ul>
+  <div class="note" style="margin-top:14px">Got it handled? Call me over for a lil stamparooski.</div>
+</section>
+
+</main>
+<footer><svg viewBox="0 0 200 110" aria-hidden="true"><use href="#ch"/></svg></footer>
+</body>
+</html>
