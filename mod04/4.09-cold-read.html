@@ -144,6 +144,9 @@ details.acc[open] summary::before{content:"- "}
 details.acc .in{padding:0 16px 14px}
 details.acc .tchart{margin:0}
 @media print{details.acc .in{display:block}}
+.tw{overflow-x:auto}
+.tw .tchart td,.tw .tchart th{overflow-wrap:anywhere}
+@media(max-width:680px){.tw .tchart td:first-child{letter-spacing:.04em}.tw .tchart td{padding:10px 8px}}
 </style>
 </head>
 <body>
@@ -187,14 +190,14 @@ details.acc .tchart{margin:0}
   <p class="eyeb">Need more?</p>
   <h2>Open what helps.</h2>
   <details class="acc"><summary>Mr. Finnigan&rsquo;s Cold Read</summary><div class="in">
-  <table class="tchart">
+  <div class="tw"><table class="tchart">
     <thead><tr><th></th><th>Partner guessed</th><th>He meant</th></tr></thead>
     <tbody>
       <tr><td>Who are they?</td><td>&ldquo;Roommates?&rdquo; &#10003;</td><td>Housemates.</td></tr>
       <tr><td>The issue</td><td>&ldquo;A fight about chores?&rdquo; &#10007;</td><td>Making a home vs. owning one.</td></tr>
       <tr><td>Underneath</td><td>&ldquo;He&rsquo;s annoyed.&rdquo; &#10007;</td><td>Scared he&rsquo;s the only one holding the place together.</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>Two misses means two fixes. &ldquo;All that stuff&rdquo; became &ldquo;another parade of packages on the doorstep.&rdquo;</p></div></details>
   <details class="acc"><summary>Fix it: start late, end early</summary><div class="in">
   <p><strong>Name it.</strong> Every circle becomes the real thing. &ldquo;That night&rdquo; becomes the night they missed your graduation.</p>
