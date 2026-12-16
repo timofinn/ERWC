@@ -8,69 +8,160 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Field Guide look (matches 4.05): forest, cream, terracotta; Instrument Serif over Albert Sans. */
-:root{--forest:#1e322f;--cream:#f3eee3;--card:#fffcf5;--clay:#b5574a;--moss:#5c6b66;--line:#1e322f26;--wash:#e7e0d0;color-scheme:light}
+:root{--forest:#1e322f;--cream:#f3eee3;--card:#fffcf5;--clay:#b5574a;--moss:#5c6b66;--line:#1e322f26;--wash:#e7e0d0;--hi:#f6dccf;--ok:#3f6b4f;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--forest);font:19px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:940px;margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0}
 p{margin:0 0 12px}
-section{padding:36px 0 0}
-h2{font-size:clamp(34px,5.5vw,48px);line-height:1;margin-bottom:14px}
+section{padding:40px 0 0;scroll-margin-top:84px}
+h2{font-size:clamp(34px,5.5vw,48px);line-height:1;margin-bottom:6px}
+.sub{color:var(--moss);font-size:16px;margin-bottom:16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
 
-.hero{color:var(--cream);text-align:center;padding:52px 20px 40px;
+/* breadcrumbs */
+.crumbs{background:var(--forest);color:var(--cream);font-size:13px;padding:10px 22px}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px;margin:0 auto;padding:0;max-width:940px}
+.crumbs li+li::before{content:"\203A";margin-right:4px;opacity:.6}
+.crumbs a{color:var(--cream);opacity:.8;text-decoration:none;border-bottom:1px solid transparent}
+.crumbs a:hover{opacity:1;border-color:var(--cream)}
+.crumbs [aria-current]{font-weight:700}
+
+/* hero */
+.hero{color:var(--cream);text-align:center;padding:46px 20px 38px;
   background:linear-gradient(180deg,rgba(30,50,47,.55),rgba(30,50,47,.9)),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='96' height='96' fill='%232c4a3f'/%3E%3Cpath d='M0 .5H96M.5 0V96' stroke='%23f3eee3' stroke-opacity='.35'/%3E%3Cg fill='%23f3eee3' fill-opacity='.12'%3E%3Ccircle cx='20' cy='22' r='1.4'/%3E%3Ccircle cx='61' cy='14' r='1'/%3E%3Ccircle cx='44' cy='51' r='1.6'/%3E%3Ccircle cx='79' cy='70' r='1.2'/%3E%3Ccircle cx='15' cy='77' r='1'/%3E%3C/g%3E%3C/svg%3E")}
 .hero .k{font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 .hero h1{font-size:clamp(52px,10vw,92px);line-height:.95;margin:8px 0 0}
 
-.intro{padding-top:34px;max-width:720px}
+.intro{padding-top:30px;max-width:720px}
 .scen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:17px}
 .scen p{margin:0 0 6px}.scen p:last-child{margin:0}
 .scen b{color:var(--clay)}
 
-/* moves */
-.moves{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.move{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:transform .15s,box-shadow .15s}
-.move:hover{transform:translateY(-2px);box-shadow:0 8px 22px #1e322f1f}
+/* sticky bar + progress */
+.bar{position:sticky;top:0;z-index:20;background:rgba(243,238,227,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:28px}
+.bar nav{display:flex;gap:8px;justify-content:center;padding:10px 12px;flex-wrap:wrap}
+.bar a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--moss);font-size:14px;font-weight:600;padding:5px 12px 5px 5px;border-radius:999px;border:1px solid var(--line);background:var(--card);transition:background .2s,color .2s,border-color .2s}
+.bar a span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--wash);color:var(--forest);font:400 18px/1 "Instrument Serif",serif;transition:background .2s,color .2s}
+.bar a.on{color:var(--cream);background:var(--forest);border-color:var(--forest)}
+.bar a.on span{background:var(--clay);color:var(--cream)}
+.prog{height:4px}
+.prog i{display:block;height:100%;width:0;background:var(--clay)}
+
+/* tooltips */
+.term{all:unset;cursor:help;border-bottom:2px dotted var(--clay);position:relative;font-weight:600}
+.term .tt{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:min(280px,80vw);background:var(--forest);color:var(--cream);font:400 14px/1.4 "Albert Sans",sans-serif;padding:9px 12px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30;box-shadow:0 8px 20px #0003;white-space:normal;text-align:left}
+.term .tt::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--forest)}
+.term:hover .tt,.term:focus .tt{opacity:1;transform:translate(-50%,0)}
+
+/* stepper */
+.stepper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 16px;padding:0}
+.dots li{text-align:center;font-size:12px;color:var(--moss);line-height:1.2}
+.dots li b{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--line);background:var(--cream);font:400 20px/1 "Instrument Serif",serif;transition:all .25s}
+.dots li.done b{background:var(--wash);border-color:var(--moss)}
+.dots li.now b{background:var(--clay);border-color:var(--clay);color:var(--cream);transform:scale(1.12)}
+.dots li.now{color:var(--forest);font-weight:700}
+.sline{font:400 clamp(24px,3.6vw,32px)/1.3 "Instrument Serif",serif;min-height:3.9em;display:flex;align-items:center;padding:6px 4px;transition:opacity .2s}
+.sline.fade{opacity:0}
+.sline mark{background:var(--hi);color:var(--forest);padding:0 3px;border-radius:4px}
+.sline del{color:var(--clay);text-decoration-thickness:2px}
+.snote{font-size:16px;color:var(--moss);margin:6px 0 14px;min-height:1.6em}
+.snav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{cursor:pointer;border:1.5px solid var(--forest);background:var(--forest);color:var(--cream);border-radius:999px;padding:8px 20px;font-weight:600;font-size:15px;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--forest)}
+.btn:disabled{opacity:.35;cursor:default}
+.badge{display:inline-block;font:700 11px "Albert Sans";letter-spacing:.12em;text-transform:uppercase;background:var(--ok);color:var(--cream);padding:3px 10px;border-radius:999px;opacity:0;transition:opacity .3s}
+.badge.show{opacity:1}
+
+/* move cards */
+.moves{display:grid;gap:16px}
+.move{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;scroll-margin-top:84px}
 .move .n{font:400 40px/1 "Instrument Serif",serif;color:var(--clay)}
-.move h3{font-size:28px;line-height:1.1;margin:2px 0 6px}
-.move p{font-size:16px}
-.ba{font-size:16px;margin:8px 0 10px}
-.ba div{padding:6px 10px;border-radius:8px}
-.ba .b4{color:var(--moss);text-decoration:line-through;text-decoration-color:#b5574a99}
-.ba .af{background:var(--wash);font-weight:600}
-.ba small{font:700 11px "Albert Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--clay);display:block}
-.chk{font-size:15px;border-top:1px dashed var(--line);padding-top:8px;margin:0}
+.move h3{font-size:30px;line-height:1.1;margin:2px 0 6px}
+.move p{font-size:17px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* tap to revise */
+.ba{all:unset;box-sizing:border-box;display:grid;width:100%;cursor:pointer;border-radius:12px;background:var(--wash);padding:10px 14px;margin:4px 0 12px;transition:background .3s}
+.ba>span{grid-area:1/1;transition:opacity .35s,transform .35s}
+.ba .af{opacity:0;transform:translateY(8px);font-weight:600}
+.ba.flip{background:var(--hi)}
+.ba.flip .b4{opacity:0;transform:translateY(-8px)}
+.ba.flip .af{opacity:1;transform:none}
+.ba small{display:block;font:700 11px "Albert Sans";letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:2px}
+.ba small em{font-style:normal;color:var(--moss);font-weight:600;letter-spacing:.04em;text-transform:none;margin-left:6px}
+
+/* check ticks */
+.chk{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;width:100%;cursor:pointer;font-size:16px;border-top:1px dashed var(--line);padding-top:10px}
+.chk .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--clay);display:grid;place-items:center;transition:background .2s;margin-top:1px}
+.chk .box svg{width:14px;height:14px;stroke:var(--cream);stroke-width:3;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s .05s}
+.chk[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok);animation:pop .3s}
+.chk[aria-pressed="true"] .box svg{stroke-dashoffset:0}
 .chk b{color:var(--clay)}
+@keyframes pop{50%{transform:scale(1.25)}}
 
-/* poems */
-.poems{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--forest);border-radius:4px;background:var(--card)}
+/* callout */
+.callout{display:flex;gap:14px;align-items:center;background:var(--forest);color:var(--cream);border-radius:16px;padding:16px 20px;margin-top:22px;border-left:8px solid var(--clay);transition:border-color .3s}
+.callout .ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--clay);display:grid;place-items:center;font:400 26px/1 "Instrument Serif",serif;transition:background .3s}
+.callout p{margin:0}
+.callout small{display:block;opacity:.8;font-size:14px}
+.callout.all{border-left-color:#8fbf9a}
+.callout.all .ic{background:var(--ok)}
+
+/* accordion */
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+details.acc summary{cursor:pointer;list-style:none;padding:14px 18px;font:400 26px/1.1 "Instrument Serif",serif;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font:400 28px/1 "Albert Sans";color:var(--clay);transition:transform .25s}
+details.acc[open] summary::after{transform:rotate(45deg)}
+details.acc summary:hover{background:var(--wash)}
+.acc .in{padding:0 18px 16px;font-size:17px}
+.poems{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--forest);border-radius:4px}
 .col+.col{border-left:1.5px solid var(--forest)}
-.col h3{font-size:28px;padding:10px 14px;border-bottom:1.5px solid var(--forest)}
-.col h3 small{font:600 14px "Albert Sans";color:var(--moss);float:right;margin-top:10px}
-ol{margin:10px 0 14px;padding:0 14px 0 44px;font-size:17px}
-li{padding:2px 0}
-li::marker{color:var(--moss)}
+.col h4{margin:0;font:400 24px/1.1 "Instrument Serif",serif;padding:10px 14px;border-bottom:1.5px solid var(--forest)}
+.col h4 small{font:600 13px "Albert Sans";color:var(--moss);float:right;margin-top:6px}
+.col ol{margin:10px 0 14px;padding:0 14px 0 42px;font-size:16px}
+.col li{padding:2px 0}
+.col li::marker{color:var(--moss)}
 
-footer{text-align:center;padding:40px 0 50px;color:var(--moss);font-size:14px}
+footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
 @media(max-width:680px){
   body{font-size:17px}
-  .moves,.poems{grid-template-columns:1fr}
+  .poems{grid-template-columns:1fr}
   .col+.col{border-left:0;border-top:1.5px solid var(--forest)}
-  ol{font-size:16px;padding-left:38px}
+  .bar a{font-size:0;padding:4px;gap:0}
+  .bar a span{font-size:18px}
+  .dots li{font-size:0}
+  .sline{min-height:5em}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  <li><a href="https://wccusd.instructure.com/courses/2704" target="_top">ERWC 12</a></li>
+  <li><a href="https://wccusd.instructure.com/courses/2704/modules" target="_top">Module 4</a></li>
+  <li><a href="https://wccusd.instructure.com/courses/2704/assignments/76182" target="_top">4.10 Final Poems</a></li>
+  <li><span aria-current="page">Sentence Moves</span></li>
+</ol></nav>
 <header class="hero">
   <div class="k">4.10 | On Leaving, On Staying Behind</div>
   <h1>Four Sentence Moves</h1>
 </header>
 
-<main class="wrap">
-  <div class="intro">
-    <p>Revising isn't rewriting the whole poem. It's a handful of small sentence moves: change who the sentence is about, trade a feeling for a thing, cut the filler, end the line on the word that hurts. Below are four of them, each shown on a line from one model pair, with a check you can run on your own Doc. The finished poems sit at the bottom so you can see where the moves add up.</p>
+<main>
+  <div class="wrap intro">
+    <p>Revising isn't rewriting the whole poem. It's a handful of small sentence moves: change who the sentence is about, trade a feeling for a thing, cut the filler, end the line on the word that hurts. Watch one line go through all four, then read each move with a check you can run on your own Doc.</p>
     <div class="scen">
       <p><b>Scenario:</b> A teen has just been sent to juvenile hall for 30 days.</p>
       <p><b>Voice 1:</b> The Teen. <b>Voice 2:</b> The Mother.</p>
@@ -78,82 +169,183 @@ footer{text-align:center;padding:40px 0 50px;color:var(--moss);font-size:14px}
     </div>
   </div>
 
-  <section>
-    <h2>The moves</h2>
-    <div class="moves">
-      <div class="move">
-        <div class="n">1</div>
-        <h3>Make "you" the subject</h3>
-        <p>Talk to the person, not about them. Put "you" or "your" where their name or she, he or they was.</p>
-        <div class="ba"><div class="b4"><small>Before</small>Mom's face in the courtroom keeps replaying.</div><div class="af"><small>After</small>Your face in the courtroom keeps replaying.</div></div>
-        <p class="chk"><b>Check:</b> circle every name, he, she or they that means your person. Zero circles.</p>
-      </div>
-      <div class="move">
-        <div class="n">2</div>
-        <h3>Swap a feeling for a thing</h3>
-        <p>Don't name the feeling. Show something you could see, hear or hold.</p>
-        <div class="ba"><div class="b4"><small>Before</small>I'm not angry, just tired in a way sleep can't touch.</div><div class="af"><small>After</small>I'm not angry. This morning I made your lunch out of habit, then stood at the counter holding it.</div></div>
-        <p class="chk"><b>Check:</b> count the feeling words (sad, mad, angry, tired, hurt, scared, proud). Two or fewer per poem.</p>
-      </div>
-      <div class="move">
-        <div class="n">3</div>
-        <h3>Cut the hedge</h3>
-        <p>Hedge words soften the line so you don't have to mean it. Take them out.</p>
-        <div class="ba"><div class="b4"><small>Before</small>I'm just trying to stay standing.</div><div class="af"><small>After</small>I'm trying to stay standing.</div></div>
-        <p class="chk"><b>Check:</b> Ctrl+F for just, really, kind of, maybe, I think. Zero hits.</p>
-      </div>
-      <div class="move">
-        <div class="n">4</div>
-        <h3>End on the strongest word</h3>
-        <p>Flip the sentence so the word that hurts comes last. The end of a line is where it lands.</p>
-        <div class="ba"><div class="b4"><small>Before</small>Your empty room last night was the loudest sound I've ever heard.</div><div class="af"><small>After</small>Last night I heard the loudest sound: your empty room.</div></div>
-        <p class="chk"><b>Check:</b> box every line that ends on the, a, an, of, to or and. Zero boxes.</p>
-      </div>
-    </div>
-  </section>
+  <div class="bar">
+    <nav aria-label="The four moves">
+      <a href="#move1" data-m="1"><span>1</span>Make "you" the subject</a>
+      <a href="#move2" data-m="2"><span>2</span>Feeling to thing</a>
+      <a href="#move3" data-m="3"><span>3</span>Cut the hedge</a>
+      <a href="#move4" data-m="4"><span>4</span>End strong</a>
+    </nav>
+    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  </div>
 
-  <section>
-    <h2>Where it ends up</h2>
-    <div class="poems">
-      <div class="col"><h3>Voice 1 (Teen) <small>14 lines</small></h3>
-        <ol>
-          <li>I keep staring at the ceiling tiles. Nothing up there judges me.</li>
-          <li>Everyone keeps telling me this is "time to think," but thinking is the whole problem.</li>
-          <li>It's so quiet in here I can hear the kid next door</li>
-          <li>counting push-ups in the dark.</li>
-          <li>You packed my gray hoodie.</li>
-          <li>The guards took the drawstring out at the door.</li>
-          <li>Your face in the courtroom keeps replaying, like a video I wish I'd never taken.</li>
-          <li>I keep picturing you driving home alone,</li>
-          <li>radio off, my seat pushed all the way back.</li>
-          <li>I wonder if you blame yourself. I hope you don't.</li>
-          <li>I didn't mean for it to get this far.</li>
-          <li>The guard told me to keep my head up, but it feels too heavy.</li>
-          <li>I want to say I'm sorry, but the words get stuck behind my teeth.</li>
-          <li>I'm sorry. I'm scared. I want to come home.</li>
+  <div class="wrap">
+    <section id="watch">
+      <h2>Watch one line</h2>
+      <p class="sub">One line from the teen's poem. Press Next to run each move.</p>
+      <div class="stepper">
+        <ol class="dots" id="dots">
+          <li><b>R</b>Rough</li><li><b>1</b>You</li><li><b>2</b>Thing</li><li><b>3</b>Hedge</li><li><b>4</b>End</li>
         </ol>
+        <div class="sline" id="sline" aria-live="polite"></div>
+        <p class="snote" id="snote"></p>
+        <div class="snav">
+          <button class="btn ghost" id="back" type="button">Back</button>
+          <span class="badge" id="fin">Finished line</span>
+          <button class="btn" id="next" type="button">Next</button>
+        </div>
       </div>
-      <div class="col"><h3>Voice 2 (Mother) <small>14 lines</small></h3>
-        <ol>
-          <li>When the guard closed the door behind you, the air around me folded in.</li>
-          <li>When the judge called your name, my hands were shaking, but I kept them still for you.</li>
-          <li>I'm not angry. This morning I made your lunch</li>
-          <li>out of habit, then stood at the counter holding it.</li>
-          <li>Last night I heard the loudest sound: your empty room.</li>
-          <li>Your bird from sixth grade woodshop is still on the windowsill.</li>
-          <li>I look at it every morning.</li>
-          <li>Thirty days could teach you to stop crying.</li>
-          <li>I hope you don't think I'm giving up. I'm trying to stay standing.</li>
-          <li>I keep blaming myself, even though the judge said it's not my fault.</li>
-          <li>I keep rehearsing March, the night you came home at four</li>
-          <li>and I pretended I was asleep.</li>
-          <li>When you come home, I'll go first:</li>
-          <li>I'm scared too.</li>
-        </ol>
+    </section>
+
+    <section id="moves">
+      <h2>The moves</h2>
+      <p class="sub">Tap a "before" line to revise it. Tap a check once you've run it on your poems.</p>
+      <div class="moves">
+        <article class="move reveal" id="move1" data-m="1">
+          <div class="n">1</div>
+          <h3>Make "you" the subject</h3>
+          <p>Talk to the person, not about them. Put "you" or "your" in as the <button class="term" type="button">subject<span class="tt" role="tooltip">Who or what the sentence is about. In "Your face keeps replaying," the subject is "Your face."</span></button> where their name or she, he or they was.</p>
+          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Before<em>tap to revise</em></small>Mom's face in the courtroom keeps replaying.</span><span class="af"><small>After<em>tap to undo</em></small>Your face in the courtroom keeps replaying.</span></button>
+          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> circle every name, he, she or they that means your person. Zero circles.</span></button>
+        </article>
+        <article class="move reveal" id="move2" data-m="2">
+          <div class="n">2</div>
+          <h3>Swap a feeling for a thing</h3>
+          <p>Don't name the feeling. Show a <button class="term" type="button">thing<span class="tt" role="tooltip">Something you could see, hear or hold: a lunch, a hoodie, a radio. Teachers call it a concrete noun.</span></button> that carries it.</p>
+          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Before<em>tap to revise</em></small>I'm not angry, just tired in a way sleep can't touch.</span><span class="af"><small>After<em>tap to undo</em></small>I'm not angry. This morning I made your lunch out of habit, then stood at the counter holding it.</span></button>
+          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> count the feeling words (sad, mad, angry, tired, hurt, scared, proud). Two or fewer per poem.</span></button>
+        </article>
+        <article class="move reveal" id="move3" data-m="3">
+          <div class="n">3</div>
+          <h3>Cut the hedge</h3>
+          <p>A <button class="term" type="button">hedge<span class="tt" role="tooltip">A word that softens a line so you don't have to mean it: just, really, kind of, maybe, I think.</span></button> lets you off the hook. Take it out.</p>
+          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Before<em>tap to revise</em></small>I'm just trying to stay standing.</span><span class="af"><small>After<em>tap to undo</em></small>I'm trying to stay standing.</span></button>
+          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> Ctrl+F for just, really, kind of, maybe, I think. Zero hits.</span></button>
+        </article>
+        <article class="move reveal" id="move4" data-m="4">
+          <div class="n">4</div>
+          <h3>End on the strongest word</h3>
+          <p>Flip the sentence so the word that hurts comes last, right before the <button class="term" type="button">line break<span class="tt" role="tooltip">Where you hit Enter in a poem. The word right before it gets extra weight.</span></button>.</p>
+          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Before<em>tap to revise</em></small>Your empty room last night was the loudest sound I've ever heard.</span><span class="af"><small>After<em>tap to undo</em></small>Last night I heard the loudest sound: your empty room.</span></button>
+          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> box every line that ends on the, a, an, of, to or and. Zero boxes.</span></button>
+        </article>
       </div>
-    </div>
-  </section>
+
+      <div class="callout" id="callout" role="status">
+        <div class="ic">!</div>
+        <p><b>Before you submit:</b> run all four checks on both poems.<small id="count">0 of 4 checks done</small></p>
+      </div>
+    </section>
+
+    <section id="finished">
+      <h2>Where it ends up</h2>
+      <p class="sub">Both poems after all four moves.</p>
+      <details class="acc">
+        <summary>The finished poems</summary>
+        <div class="in">
+          <div class="poems">
+            <div class="col"><h4>Voice 1 (Teen) <small>14 lines</small></h4>
+              <ol>
+                <li>I keep staring at the ceiling tiles. Nothing up there judges me.</li>
+                <li>Everyone keeps telling me this is "time to think," but thinking is the whole problem.</li>
+                <li>It's so quiet in here I can hear the kid next door</li>
+                <li>counting push-ups in the dark.</li>
+                <li>You packed my gray hoodie.</li>
+                <li>The guards took the drawstring out at the door.</li>
+                <li>In the courtroom you held your purse strap with both hands. I keep replaying your face.</li>
+                <li>I keep picturing you driving home alone,</li>
+                <li>radio off, my seat pushed all the way back.</li>
+                <li>I wonder if you blame yourself. I hope you don't.</li>
+                <li>I didn't mean for it to get this far.</li>
+                <li>The guard told me to keep my head up, but it feels too heavy.</li>
+                <li>I want to say I'm sorry, but the words get stuck behind my teeth.</li>
+                <li>I'm sorry. I'm scared. I want to come home.</li>
+              </ol>
+            </div>
+            <div class="col"><h4>Voice 2 (Mother) <small>14 lines</small></h4>
+              <ol>
+                <li>When the guard closed the door behind you, the air around me folded in.</li>
+                <li>When the judge called your name, my hands were shaking, but I kept them still for you.</li>
+                <li>I'm not angry. This morning I made your lunch</li>
+                <li>out of habit, then stood at the counter holding it.</li>
+                <li>Last night I heard the loudest sound: your empty room.</li>
+                <li>Your bird from sixth grade woodshop is still on the windowsill.</li>
+                <li>I look at it every morning.</li>
+                <li>Thirty days could teach you to stop crying.</li>
+                <li>I hope you don't think I'm giving up. I'm trying to stay standing.</li>
+                <li>I keep blaming myself, even though the judge said it's not my fault.</li>
+                <li>I keep rehearsing March, the night you came home at four</li>
+                <li>and I pretended I was asleep.</li>
+                <li>When you come home, I'll go first:</li>
+                <li>I'm scared too.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Why these four?</summary>
+        <div class="in"><p>Each one changes a single sentence on purpose, and each one leaves something you can see on the page. That means you can check your own work before I do.</p></div>
+      </details>
+    </section>
+  </div>
 </main>
 <footer>Your two poems: 12 to 25 lines each, said to "you" the whole way.</footer>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* stepper */
+  const STEPS=[
+    ['Mom’s face in the courtroom just keeps replaying, and it makes me feel so guilty.','The rough line. It talks about Mom and names a feeling.'],
+    ['<mark>Your</mark> face in the courtroom just keeps replaying, and it makes me feel so guilty.','"Mom’s face" becomes "Your face." Now the teen talks to her.'],
+    ['Your face in the courtroom just keeps replaying, <mark>your hands holding your purse strap</mark>.','"It makes me feel so guilty" becomes something you can see.'],
+    ['Your face in the courtroom <del>just</del> keeps replaying, your hands holding your purse strap.','Cut "just." The line means it now.'],
+    ['In the courtroom you held your purse strap with both hands. I keep replaying <mark>your face</mark>.','Flip it so the line ends on "your face," the words that hurt.']
+  ];
+  let i=0; const line=$('#sline'), note=$('#snote'), dots=$$('#dots li');
+  function show(){
+    line.classList.add('fade');
+    setTimeout(()=>{line.innerHTML=STEPS[i][0];note.textContent=STEPS[i][1];line.classList.remove('fade')},still?0:180);
+    dots.forEach((d,k)=>{d.className=k<i?'done':k===i?'now':'';d.toggleAttribute('aria-current',k===i)});
+    $('#back').disabled=i===0; $('#next').disabled=i===STEPS.length-1;
+    $('#fin').classList.toggle('show',i===STEPS.length-1);
+  }
+  $('#next').onclick=()=>{if(i<STEPS.length-1){i++;show()}};
+  $('#back').onclick=()=>{if(i>0){i--;show()}};
+  show();
+
+  /* tap to revise */
+  $$('.ba').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('flip');b.setAttribute('aria-pressed',on)}));
+
+  /* check ticks + callout count */
+  const checks=$$('.chk');
+  function count(){const n=checks.filter(c=>c.getAttribute('aria-pressed')==='true').length;
+    $('#count').textContent=n===4?'All four done. Now run them on the other poem.':n+' of 4 checks done';
+    $('#callout').classList.toggle('all',n===4); $('#callout .ic').textContent=n===4?'✓':'!';}
+  checks.forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');count()}));
+
+  /* tooltips close on Esc */
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.activeElement.classList.contains('term'))document.activeElement.blur()});
+
+  /* progress bar */
+  const prog=$('#prog');
+  function onScroll(){const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;prog.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+'%'}
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* scroll reveal + sticky bar highlight */
+  const links=$$('.bar a');
+  if('IntersectionObserver' in window){
+    const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}}),{threshold:.15});
+    $$('.reveal').forEach(el=>rev.observe(el));
+    const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const m=e.target.dataset.m;links.forEach(a=>a.classList.toggle('on',a.dataset.m===m))}}),{rootMargin:'-45% 0px -50% 0px'});
+    $$('.move').forEach(el=>spy.observe(el));
+    const off=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.remove('on'))}),{rootMargin:'-45% 0px -50% 0px'});
+    ['#watch','#finished'].forEach(s=>off.observe($(s)));
+  } else { $$('.reveal').forEach(el=>el.classList.add('in')); }
+})();
+</script>
 </body>
 </html>
