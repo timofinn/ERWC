@@ -308,7 +308,7 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
   let i=0; const line=$('#sline'), note=$('#snote'), dots=$$('#dots li');
   function show(){
     line.classList.add('fade');
-    setTimeout(()=>{line.innerHTML=STEPS[i][0];note.textContent=STEPS[i][1];line.classList.remove('fade')},still?0:180);
+    setTimeout(()=>{line.innerHTML='<span>'+STEPS[i][0]+'</span>';note.textContent=STEPS[i][1];line.classList.remove('fade')},still?0:180);
     dots.forEach((d,k)=>{d.className=k<i?'done':k===i?'now':'';d.toggleAttribute('aria-current',k===i)});
     $('#back').disabled=i===0; $('#next').disabled=i===STEPS.length-1;
     $('#fin').classList.toggle('show',i===STEPS.length-1);
