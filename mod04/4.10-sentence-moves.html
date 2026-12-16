@@ -120,6 +120,15 @@ button{font:inherit;color:inherit}
 .pov .p4 b{color:#7a5c12}
 .pov .term{font-weight:700}
 
+.mh{font:700 13px "Albert Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--moss);margin:14px 0 6px}
+.steps3{margin:0 0 8px;padding-left:1.3em;font-size:17px}
+.steps3 li{margin-bottom:6px;padding-left:4px}
+.steps3 li::marker{font:400 22px "Instrument Serif",serif;color:var(--clay)}
+details.acc.mini{margin:6px 0 12px;background:var(--wash);overflow:visible}
+details.acc.mini summary{font-size:21px;padding:10px 14px}
+details.acc.mini ul{margin:0;padding-left:1.1em;font-size:16px}
+details.acc.mini li{margin-bottom:8px}
+
 /* callout */
 .callout{display:flex;gap:14px;align-items:center;background:var(--forest);color:var(--cream);border-radius:16px;padding:16px 20px;margin-top:22px;border-left:8px solid var(--clay);transition:border-color .3s}
 .callout .ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--clay);display:grid;place-items:center;font:400 26px/1 "Instrument Serif",serif;transition:background .3s}
@@ -175,7 +184,7 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
 
 <main>
   <div class="wrap intro">
-    <p>Revising isn't rewriting the whole poem. It's a handful of small sentence moves: write in the second person, trade a feeling for a thing, choose where each line breaks, end the line on the word that hurts. Watch one line go through all four, then read each move with a check you can run on your own Doc.</p>
+    <p>Revising isn't rewriting the whole poem. It's a handful of small sentence moves: write in the second person, show, don't tell, choose where each line breaks, end without explaining. Watch one line go through all four, then read each move with a check you can run on your own Doc.</p>
     <div class="scen">
       <p><b>Scenario:</b> A teen has just been sent to juvenile hall for 30 days.</p>
       <p><b>Voice 1:</b> The Teen. <b>Voice 2:</b> The Mother.</p>
@@ -186,9 +195,9 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
   <div class="bar">
     <nav aria-label="The four moves">
       <a href="#move1" data-m="1"><span>1</span>2nd person</a>
-      <a href="#move2" data-m="2"><span>2</span>Feeling to thing</a>
+      <a href="#move2" data-m="2"><span>2</span>Show, Don't Tell</a>
       <a href="#move3" data-m="3"><span>3</span>Where to break</a>
-      <a href="#move4" data-m="4"><span>4</span>End strong</a>
+      <a href="#move4" data-m="4"><span>4</span>How to end</a>
     </nav>
     <div class="prog" aria-hidden="true"><i id="prog"></i></div>
   </div>
@@ -199,7 +208,7 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
       <p class="sub">One line from the teen's poem. Press Next to run each move.</p>
       <div class="stepper">
         <ol class="dots" id="dots">
-          <li><b>R</b>Rough</li><li><b>1</b>You</li><li><b>2</b>Thing</li><li><b>3</b>Break</li><li><b>4</b>End</li>
+          <li><b>R</b>Rough</li><li><b>1</b>You</li><li><b>2</b>Show</li><li><b>3</b>Break</li><li><b>4</b>End</li>
         </ol>
         <div class="sline" id="sline" aria-live="polite"></div>
         <p class="snote" id="snote"></p>
@@ -229,10 +238,28 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
         </article>
         <article class="move reveal" id="move2" data-m="2">
           <div class="n">2</div>
-          <h3>Swap a feeling for a thing</h3>
-          <p>Don't name the feeling. Show a <button class="term" type="button">thing<span class="tt" role="tooltip">Something you could see, hear or hold: a lunch, a hoodie, a radio. Teachers call it a concrete noun.</span></button> that carries it.</p>
-          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Before<em>tap to revise</em></small>I'm not angry, just tired in a way sleep can't touch.</span><span class="af"><small>After<em>tap to undo</em></small>I'm not angry. This morning I made your lunch out of habit, then stood at the counter holding it.</span></button>
-          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> count the feeling words (sad, mad, angry, tired, hurt, scared, proud). Two or fewer per poem.</span></button>
+          <h3>Show, Don't Tell</h3>
+          <p>To apply show, don't tell in poetry revision, hunt down abstract emotion or summary words (like lonely, angry, beautiful, or chaotic) and replace them with concrete sensory details, physical actions, or specific objects that force the reader to feel the emotion themselves.</p>
+          <h4 class="mh">A 3-step revision strategy</h4>
+          <ol class="steps3">
+            <li>Highlight every "I felt / I was / It was" phrase in your draft.</li>
+            <li>Pick one sense (sight, sound, smell, touch, or taste) to anchor the line instead.</li>
+            <li>Cut the original summary word completely: if the sensory image works, the reader will supply the emotion on their own.</li>
+          </ol>
+          <h4 class="mh">Quick "Tell vs. Show" examples</h4>
+          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Telling (Summary)<em>tap to flip</em></small>I felt lonely after you left.</span><span class="af"><small>Showing (Sensory &amp; Specific)<em>tap to undo</em></small>Two mugs dried on the rack; I only reached for one.</span></button>
+          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Telling (Summary)<em>tap to flip</em></small>Summer was finally ending.</span><span class="af"><small>Showing (Sensory &amp; Specific)<em>tap to undo</em></small>Yellow jackets circled the sticky rim of an empty soda can.</span></button>
+          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Telling (Summary)<em>tap to flip</em></small>She was furious during the argument.</span><span class="af"><small>Showing (Sensory &amp; Specific)<em>tap to undo</em></small>Her knuckles whitened around the car keys until the metal bit her palm.</span></button>
+          <details class="acc mini">
+            <summary>Where to cut "telling" during revision</summary>
+            <div class="in"><ul>
+              <li><b>Circle <button class="term" type="button">abstract nouns<span class="tt" role="tooltip">A noun for an idea or feeling you can't see or touch: grief, joy, fear, nostalgia.</span></button> and feeling labels.</b> Words like grief, joy, fear, or nostalgia name a conclusion instead of creating an experience. Ask yourself: What does that feeling actually look, sound, or feel like in the room?</li>
+              <li><b>Replace static <button class="term" type="button">linking verbs<span class="tt" role="tooltip">A verb that just connects the subject to a description: is, are, was, were, seems. Nothing happens.</span></button> with active ones.</b> Swap was/were/is + an adjective ("The kitchen was messy") for a verb doing physical work ("Coffee grounds crusted the sink rim").</li>
+              <li><b>Zoom in on small, specific details.</b> Instead of saying someone is nervous, show their thumb picking at a loose thread on their sleeve or their knee bouncing under a desk.</li>
+              <li><b>Trust the image without explaining it.</b> A common revision trap is writing a great sensory image and then adding a summary line at the end to make sure the reader "gets" the point. Cut the explanation line and let the image carry the weight.</li>
+            </ul></div>
+          </details>
+          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> Highlight every "I felt / I was / It was" in both poems. Any that names a feeling gets swapped for one sense.</span></button>
         </article>
         <article class="move reveal" id="move3" data-m="3">
           <div class="n">3</div>
@@ -248,10 +275,17 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
         </article>
         <article class="move reveal" id="move4" data-m="4">
           <div class="n">4</div>
-          <h3>End on the strongest word</h3>
-          <p>Flip the sentence so the word that hurts comes last, right before the <button class="term" type="button">line break<span class="tt" role="tooltip">Where you hit Enter in a poem. The word right before it gets extra weight.</span></button>.</p>
-          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Before<em>tap to revise</em></small>Your empty room last night was the loudest sound I've ever heard.</span><span class="af"><small>After<em>tap to undo</em></small>Last night I heard the loudest sound: your empty room.</span></button>
-          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> box every line that ends on the, a, an, of, to or and. Zero boxes.</span></button>
+          <h3>Tips on How To End</h3>
+          <p>To end a poem on a poignant thought, avoid explaining your theme or moralizing in the final line. Instead, land on a resonant image, a subtle turn, or a quiet realization that echoes what came before and keeps vibrating after the reader stops.</p>
+          <h4 class="mh">High-impact ways to end a poem</h4>
+          <div class="pov">
+            <div class="p1"><b>The resonant image (<button class="term" type="button">objective correlative<span class="tt" role="tooltip">A thing in the poem that stands in for the feeling, so the reader feels it without being told. Coined by T.S. Eliot.</span></button>).</b>Close on a physical detail from the poem's world that now carries the weight of everything you just explored, rather than stating the emotion outright.</div>
+            <div class="p2"><b>The callback with a twist.</b>Bring back a word, object, or image from the opening lines, but let the events of the poem change what that image means now.</div>
+            <div class="p3"><b>The quiet turn or zoom-out.</b>Shift the camera slightly: either zooming way in on one tiny, telling gesture or stepping back to place a personal moment inside something larger (time, weather, an empty room).</div>
+            <div class="p4"><b>The earned understatement.</b>After building emotional intensity, drop into a plain, stripped-down line. Restraint often hits harder than a dramatic finale.</div>
+          </div>
+          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Explains the theme<em>tap to flip</em></small>I'm sorry. I'm scared. I want to come home. I've learned my lesson, and I'll do better.</span><span class="af"><small>The earned understatement<em>tap to undo</em></small>I'm sorry. I'm scared. I want to come home.</span></button>
+          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> Does your last line land without explaining the theme?</span></button>
         </article>
       </div>
 
@@ -268,7 +302,7 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
         <summary>The finished poems</summary>
         <div class="in">
           <div class="poems">
-            <div class="col"><h4>Voice 1 (Teen) <small>14 lines</small></h4>
+            <div class="col"><h4>Voice 1 (Teen) <small>15 lines</small></h4>
               <ol>
                 <li>I keep staring at the ceiling tiles. Nothing up there judges me.</li>
                 <li>Everyone keeps telling me this is "time to think," but thinking is the whole problem.</li>
@@ -326,9 +360,9 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
   const STEPS=[
     ['Mom’s face in the courtroom keeps replaying, and it makes me feel so guilty.','The rough line. It\'s in the third person ("Mom’s") and names a feeling.'],
     ['<mark>Your</mark> face in the courtroom keeps replaying, and it makes me feel so guilty.','"Mom’s face" becomes "Your face." Now it\'s in the second person: the teen talks to her.'],
-    ['Your face in the courtroom keeps replaying, <mark>your hands holding your purse strap</mark>.','"It makes me feel so guilty" becomes something you can see.'],
+    ['Your face in the courtroom keeps replaying, <mark>your hands holding your purse strap</mark>.','Show, don\'t tell: "it makes me feel so guilty" becomes her hands on the purse strap.'],
     ['Your face in the courtroom keeps replaying,<br><mark>your hands holding your purse strap.</mark>','End-stop after the comma so the reader lands on the image.'],
-    ['In the courtroom you held your purse strap with both hands.<br>I keep replaying <mark>your face</mark>.','Flip it so the last line ends on "your face," the words that hurt.']
+    ['In the courtroom you held your purse strap with both hands.<br>I keep replaying <mark>your face</mark>.','End on an image, "your face," not an explanation.']
   ];
   let i=0; const line=$('#sline'), note=$('#snote'), dots=$$('#dots li');
   function show(){
