@@ -107,6 +107,16 @@ button{font:inherit;color:inherit}
 .chk b{color:var(--clay)}
 @keyframes pop{50%{transform:scale(1.25)}}
 
+/* point of view callouts */
+.pov{display:grid;gap:8px;margin:4px 0 12px}
+.pov div{border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.4;border-left:6px solid}
+.pov b{display:block;font-size:15px}
+.pov .p1{background:#e2ebe5;border-color:#5c6b66}
+.pov .p2{background:var(--hi);border-color:var(--clay)}
+.pov .p2 b{color:var(--clay)}
+.pov .p3{background:#e3e8ef;border-color:#4b6584}
+.pov .p3 b{color:#3d5470}
+
 /* callout */
 .callout{display:flex;gap:14px;align-items:center;background:var(--forest);color:var(--cream);border-radius:16px;padding:16px 20px;margin-top:22px;border-left:8px solid var(--clay);transition:border-color .3s}
 .callout .ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--clay);display:grid;place-items:center;font:400 26px/1 "Instrument Serif",serif;transition:background .3s}
@@ -162,7 +172,7 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
 
 <main>
   <div class="wrap intro">
-    <p>Revising isn't rewriting the whole poem. It's a handful of small sentence moves: change who the sentence is about, trade a feeling for a thing, cut the filler, end the line on the word that hurts. Watch one line go through all four, then read each move with a check you can run on your own Doc.</p>
+    <p>Revising isn't rewriting the whole poem. It's a handful of small sentence moves: write in the second person, trade a feeling for a thing, cut the filler, end the line on the word that hurts. Watch one line go through all four, then read each move with a check you can run on your own Doc.</p>
     <div class="scen">
       <p><b>Scenario:</b> A teen has just been sent to juvenile hall for 30 days.</p>
       <p><b>Voice 1:</b> The Teen. <b>Voice 2:</b> The Mother.</p>
@@ -172,7 +182,7 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
 
   <div class="bar">
     <nav aria-label="The four moves">
-      <a href="#move1" data-m="1"><span>1</span>Make "you" the subject</a>
+      <a href="#move1" data-m="1"><span>1</span>2nd person</a>
       <a href="#move2" data-m="2"><span>2</span>Feeling to thing</a>
       <a href="#move3" data-m="3"><span>3</span>Cut the hedge</a>
       <a href="#move4" data-m="4"><span>4</span>End strong</a>
@@ -204,10 +214,15 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
       <div class="moves">
         <article class="move reveal" id="move1" data-m="1">
           <div class="n">1</div>
-          <h3>Make "you" the subject</h3>
-          <p>Talk to the person, not about them. Put "you" or "your" in as the <button class="term" type="button">subject<span class="tt" role="tooltip">Who or what the sentence is about. In "Your face keeps replaying," the subject is "Your face."</span></button> where their name or she, he or they was.</p>
-          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Before<em>tap to revise</em></small>Mom's face in the courtroom keeps replaying.</span><span class="af"><small>After<em>tap to undo</em></small>Your face in the courtroom keeps replaying.</span></button>
-          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> circle every name, he, she or they that means your person. Zero circles.</span></button>
+          <h3>Write in the 2nd person.</h3>
+          <p>Talk to the person, not about them. Every time your poem means them, write "you" or "your."</p>
+          <div class="pov">
+            <div class="p1"><b>1st person: I, me, we</b>The speaker. "I keep replaying your face." Fine: that's you talking.</div>
+            <div class="p2"><b>2nd person: you, your</b>The person you're talking to. "You held your purse strap." Use this.</div>
+            <div class="p3"><b>3rd person: he, she, they, a name</b>Talking about someone. "Mom held her purse strap." Fix this.</div>
+          </div>
+          <button class="ba" type="button" aria-pressed="false"><span class="b4"><small>Written in third person<em>tap to revise</em></small>Mom's face in the courtroom keeps replaying.</span><span class="af"><small>Rewritten in the second person<em>tap to undo</em></small>Your face in the courtroom keeps replaying.</span></button>
+          <button class="chk" type="button" aria-pressed="false"><span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><b>Check:</b> Are both poems written in the second person?</span></button>
         </article>
         <article class="move reveal" id="move2" data-m="2">
           <div class="n">2</div>
@@ -291,7 +306,7 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
     </section>
   </div>
 </main>
-<footer>Your two poems: 12 to 25 lines each, said to "you" the whole way.</footer>
+<footer>Your two poems: 12 to 25 lines each, written in the second person.</footer>
 
 <script>
 (function(){
@@ -300,8 +315,8 @@ footer{text-align:center;padding:44px 0 54px;color:var(--moss);font-size:14px}
 
   /* stepper */
   const STEPS=[
-    ['Mom’s face in the courtroom just keeps replaying, and it makes me feel so guilty.','The rough line. It talks about Mom and names a feeling.'],
-    ['<mark>Your</mark> face in the courtroom just keeps replaying, and it makes me feel so guilty.','"Mom’s face" becomes "Your face." Now the teen talks to her.'],
+    ['Mom’s face in the courtroom just keeps replaying, and it makes me feel so guilty.','The rough line. It\'s in the third person ("Mom’s") and names a feeling.'],
+    ['<mark>Your</mark> face in the courtroom just keeps replaying, and it makes me feel so guilty.','"Mom’s face" becomes "Your face." Now it\'s in the second person: the teen talks to her.'],
     ['Your face in the courtroom just keeps replaying, <mark>your hands holding your purse strap</mark>.','"It makes me feel so guilty" becomes something you can see.'],
     ['Your face in the courtroom <del>just</del> keeps replaying, your hands holding your purse strap.','Cut "just." The line means it now.'],
     ['In the courtroom you held your purse strap with both hands. I keep replaying <mark>your face</mark>.','Flip it so the line ends on "your face," the words that hurt.']
